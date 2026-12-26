@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clinexa · Citas confirmadas en Java</title>
+<style>
+:root{--ink:#143046;--muted:#4d6578;--teal:#006858;--line:#d8e3e7;--mint:#e6f5ef;--bg:#f3f7f8;--card:#fff;--deep:#102b3d;--mono:Consolas,"Liberation Mono",Menlo,monospace}
+*{box-sizing:border-box} [hidden]{display:none!important}
+body{margin:0;color:var(--ink);font:16px/1.53 "Segoe UI",system-ui,sans-serif;background:var(--bg)}
+a{color:var(--teal);text-underline-offset:3px}
+.shell{max-width:1184px;margin:auto;padding:0 32px}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.brand,.top,.flex,.nav,.segments,.btns,.pair,.tool,.meta{display:flex;align-items:center}
+.top,.pair,.tool{justify-content:space-between;gap:14px}
+.top{height:69px}.brand{font-size:23px;letter-spacing:-.8px;gap:10px;font-weight:750;color:var(--ink)}
+.logo{color:#006b5e;display:block}
+.meta{color:var(--muted);font-size:13px;gap:14px;font-weight:600}
+.tag{font-size:12px;background:#e7f6ee;color:var(--teal);padding:5px 11px;border-radius:6px;letter-spacing:.3px}
+.nav{gap:32px;flex-wrap:wrap}.nav a{display:inline-flex;align-items:center;gap:9px;font-size:14px;text-decoration:none;font-weight:650;letter-spacing:-.16px;color:var(--muted);padding:10px 2px 13px;border-bottom:3px solid transparent}
+.nav a b{font:600 12px/1 var(--mono);color:#698392}
+.nav a[aria-current]{border-color:var(--teal);color:var(--teal)}.nav a[aria-current] b{color:var(--teal)}
+.nav a:hover{color:var(--teal)}
+main{padding-top:27px!important}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,3.1vw,37px);letter-spacing:-1.18px;line-height:1.15;font-weight:740}
+h2{font-size:21px;letter-spacing:-.45px;line-height:1.3}h3{font-size:18px;letter-spacing:-.2px}
+p{color:var(--muted)}strong,b{font-weight:680}
+.lead{margin:7px 0 21px;max-width:86ch}
+.eyebrow{font-size:11px;letter-spacing:1.55px;font-weight:750;color:var(--teal);text-transform:uppercase;margin-bottom:7px}
+button,select,.action{font:inherit;cursor:pointer;color:inherit}
+button,.action{display:inline-flex;align-items:center;justify-content:center;gap:7px;font-size:14px;padding:9px 14px;color:var(--ink);background:white;border:1px solid #cddde2;font-weight:630;border-radius:8px;text-decoration:none;line-height:1.4}
+button:disabled{cursor:default;color:#738898;background:#f5f7fa;border-color:#e4ebef}
+button:hover:enabled,.action:hover{background:#f0f8f6}
+button.primary,.action.primary{background:var(--teal);color:white;border-color:var(--teal)}
+button.primary:hover:enabled,.action.primary:hover{background:#005646}
+button.primary:disabled{background:#668784;border-color:#668784}
+button:focus-visible,a:focus-visible,select:focus-visible,pre:focus-visible,summary:focus-visible{outline:3px solid #1384c8;outline-offset:3px}
+.controls{display:flex;align-items:end;flex-wrap:wrap;gap:15px 24px;margin:0 0 19px}
+.control{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:630;color:var(--muted)}
+.segments{padding:3px;background:#e1ebee;border-radius:10px;gap:2px}
+.segments button{border:none;padding:7px 15px;border-radius:7px;color:var(--muted);background:transparent;font-size:14px}
+.segments button[aria-pressed=true]{background:var(--teal);color:white;box-shadow:0 1px 3px #2341}
+.segments button[aria-pressed=true]:hover{background:#005d52}
+.overview{display:grid;grid-template-columns: minmax(343px, .86fr) minmax(0,1.14fr);gap:20px;align-items:stretch}
+.panel,.block{border:1px solid var(--line);border-radius:16px;background:white;box-shadow:0 3px 8px #17374b04}
+.panel{padding:20px 22px;min-width:0}.panel p,.block p{font-size:15px}
+.person{display:flex;align-items:center;gap:12px}.face{width:43px;height:43px;background:#d9f3ec;color:var(--teal);display:grid;place-content:center;font-weight:720;font-size:15px;border-radius:50%}
+.person small{color:var(--muted);font-size:13px;display:block}
+.person h2{font-size:18px}
+.titles,.row{display:grid;grid-template-columns:21% 49% 30%;align-items:center;text-align:left}
+.row,.titles{width:100%;padding:0 12px}
+.titles{font-size:11px;text-transform:uppercase;letter-spacing:.65px;color:#526a7b;font-weight:670;margin:20px 0 6px}
+.titles span:last-child,.row .num{text-align:right}
+.row{font-size:14px;border:none;border-top:1px solid #eaf0f2;background:#fff;border-radius:0;height:42px;gap:0}
+.row[aria-pressed=true]{background:#e9f7f3;box-shadow:inset 3px 0 var(--teal);border-radius:5px}
+.row[aria-pressed=true]:hover{background:#e9f7f3}
+.time,.num{font:600 15px var(--mono);font-variant-numeric:tabular-nums}
+.num{color:var(--teal);font-size:16px}
+.time.strike{text-decoration:line-through 1.5px currentColor;color:#824044}
+.pill{font-size:12px;width:max-content;font-weight:600;border-radius:6px;padding:4px 8px;line-height:1.25}
+.RESERVADO{background:#fcecea;color:#9d3734}
+.DISPONIBLE{background:var(--mint);color:#00644f}
+.SIN_ATENCION{background:#edf1f4;color:#4b6172}
+.EN_RESERVA{background:#fef2d7;color:#835416}
+.hint{display:block;margin-top:13px;color:var(--muted);font-size:13px;line-height:1.4}
+.inspector{display:flex;flex-direction:column;gap:13px}.inspector h2{font-size:19px}
+.pair{flex-wrap:wrap}
+.trail{font-size:13px;color:var(--teal);font-weight:660}
+pre,code,.method,.filepath{font-family:var(--mono)}
+p code,li code,td code,.note code,.smallcode{font-size:.92em;background:#edf3f5;color:#164763;padding:2px 4px;border-radius:4px;overflow-wrap:anywhere}
+pre{background:var(--deep);color:#edfafb;padding:18px;border-radius:10px;font:14px/1.62 var(--mono);overflow:auto;tab-size:4;max-width:100%;margin:0}
+pre code{font:inherit}
+pre .kd,pre .k,pre .kt,pre .kc,pre .kn{color:#9bd3ff}
+pre .s,pre .s1,pre .s2,pre .se,pre .sc,pre .mi,pre .il,pre .m{color:#f8cd89}
+pre .na,pre .nd,pre .nf,pre .nt{color:#73e2c8}
+pre .c1,pre .cm,pre .c,pre .cs{color:#acc4d3;font-style:italic}
+pre .nc,pre .nn{color:#cdf3ff}
+#loop{font-size:13.5px;line-height:1.55;padding:15px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.ln{display:inline-block;width:100%;padding:0 15px;border-left:3px solid transparent;vertical-align:top}
+.ln.test{background:#1f4359;border-color:#91c7f8}
+.ln.inc{background:#16574e;border-color:#72e2be}
+.ln.last{background:#493f33;border-color:#ffce8c}
+.compare{display:grid;gap:6px;padding:0 1px}
+.compare .expr{font:600 14px/1.4 var(--mono);overflow-wrap:anywhere}
+.compare p{min-height:44px}
+.btns{gap:8px;flex-wrap:wrap}
+.btns.bottom{margin-top:auto}
+#next{flex:1}
+.result{margin-top:19px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:14px 21px}
+.method{font-size:13px;background:#ddf3e9;color:#046455;font-weight:700;padding:4px 9px;border-radius:5px}
+.result code{font-size:14px;overflow-wrap:anywhere;display:block}
+.result small{color:var(--muted);font-size:12px}
+.score{font-weight:730;letter-spacing:-.6px;font-size:27px;color:var(--teal);background:#e8f5ef;border-radius:9px;padding:6px 14px;line-height:1.2}
+.outro{margin:19px 0 5px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.outro p{font-size:13px;max-width:72ch}
+.block{padding:23px;margin-bottom:15px}
+.read{max-width:990px;margin-inline:auto}
+.block h2,.block h3{margin-bottom:8px}
+.block h2 .index{margin-right:11px;display:inline-block;font:600 14px/1.65 var(--mono);color:var(--teal)}
+.block p+p,.block pre+p,.block p+pre,.block pre+pre,.block .btns{margin-top:12px}
+.block ol,.block ul{margin:12px 0 0;padding-left:24px;font-size:15px;color:var(--muted)}
+.block li+li{margin-top:8px}
+.callout{border-left:4px solid var(--teal);background:#e6f5f0;border-radius:5px;margin:12px 0 0;padding:13px 17px;font-size:15px;color:#163d39}
+.callout code{color:#094a45;overflow-wrap:anywhere}
+summary{font-weight:650;color:var(--teal);cursor:pointer;margin-top:14px}
+details>pre{margin-top:10px}
+select{border:1px solid #a5c4c9;border-radius:7px;background:white;padding:8px 10px;font-weight:620;max-width:100%;font-size:15px}
+.tool{margin-bottom:19px;flex-wrap:wrap}
+.source h3{margin-bottom:4px}.filepath{overflow-wrap:anywhere;font-size:13px;color:#506779;margin:14px 0 7px}
+.source pre{max-height:69vh}.source pre code{font-size:14px}
+table{border-collapse:collapse;width:100%;font-size:14px;margin-top:12px}
+th{font-size:12px;text-align:left;color:#546f7a;background:#f1f6f7}
+td,th{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+td a{font-weight:600}
+.urls{overflow-wrap:anywhere}
+footer{font-size:12px;letter-spacing:.1px;color:var(--muted);text-align:center;margin:32px 0 22px}
+@media(max-width:970px){
+.shell{padding:0 18px}.overview{grid-template-columns:minmax(331px,.85fr) minmax(0,1.15fr);gap:12px}.panel{padding:17px}.nav{gap:18px}.nav a{gap:6px}.row,.titles{padding:0 8px}.ln{padding:0 10px}.inspector{gap:12px}#loop{font-size:12.5px}
+}
+@media(max-width:800px){
+.overview{grid-template-columns:minmax(0,1fr)}.controls{gap:10px 15px}.nav{display:grid;grid-template-columns:1fr 1fr;gap:3px 12px}.nav a{font-size:13px;padding:8px 1px}.meta{font-size:12px}.row{height:38px}.nav a b{font-size:11px}.inspector{gap:14px}.block{padding:18px}.control{flex-wrap:wrap;gap:4px 9px}.pair h2{font-size:18px}.result{gap:8px;padding:14px}.result code{font-size:12px}.nav a[aria-current]{background:#eff9f5;padding-left:5px}pre{font-size:12px;padding:12px 10px}.source pre code{font-size:12px}#loop{font-size:13px}.lead{font-size:15px}.controls{align-items:start}
+}
+@media(max-width:540px){
+.shell{padding:0 13px}.top{height:54px}.brand{font-size:21px}.meta span:first-child{display:none}.meta{gap:0}.tag{font-size:11px}.nav a{font-size:12px;font-weight:630;letter-spacing:-.25px}.nav{gap:2px 4px}main{padding-top:20px!important}.lead{margin:8px 0 15px}.panel,.block{padding:14px;border-radius:13px}.control{font-size:13px}.control>span{min-width:41px}.segments button{padding:6px 11px;font-size:13px}.controls{margin-bottom:13px}
+.row,.titles{grid-template-columns:24% 50% 26%;padding:0 7px}.titles{letter-spacing:0;font-size:10px}.time,.num{font-size:14px}.pill{font-size:11.5px;padding:4px 6px}.hint{font-size:12px}.inspector h2{font-size:17px}.pair{gap:7px}.result{grid-template-columns:1fr auto;gap:7px 12px}.result .method{display:none}.result code{font-size:12px}.btns button,.action{padding:8px 10px;font-size:13px}td,th{padding:8px 5px;font-size:12px}h2{font-size:19px;letter-spacing:-.3px}h1{font-size:27px}.tool{gap:10px}.source pre{max-height:63vh}.nav a b{font-size:10px}.block p{font-size:14px}.ln{padding:0 7px}#loop{font-size:12px}.compare .expr{font-size:13px}.score{font-size:22px}
+}
+@media print{
+@page{size:A4;margin:15mm}
+body{background:white;color:black}.shell{padding:0}header .nav,.btns,button:not(.row),select,footer,.outro,.controls{display:none!important}.view[hidden]{display:block!important}.view{break-before:page;margin-bottom:15px}.view:first-child{break-before:auto}.source pre{max-height:none}
+pre,#loop{white-space:pre-wrap;overflow-wrap:anywhere;font-size:9pt}pre,pre span{background:#f3f5f7!important;color:#182e36!important}.row{break-inside:avoid}.overview{display:block}.panel,.block{break-inside:avoid;box-shadow:none;margin-bottom:10px}.source{break-inside:auto}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="shell">
+  <div class="top">
+   <div class="brand">
+    <svg class="logo" aria-hidden="true" width="32" height="32" viewBox="0 0 32 32"><rect width="32" height="32" rx="10" fill="currentColor"/><path d="M13 7h6v6h6v6h-6v6h-6v-6H7v-6h6z" fill="#dafaf1"/></svg>Clinexa
+   </div>
+   <div class="meta"><span>Java 21 · Spring Boot</span><span class="tag">Sprint 1 · Sesión 03</span></div>
+  </div>
+  <nav class="nav" aria-label="Capítulos">
+   <a href="#contador" aria-current="page"><b>01</b> Ver el contador</a>
+   <a href="#recorrido"><b>02</b> De la URL a Java</a>
+   <a href="#codigo"><b>03</b> Código completo</a>
+   <a href="#pruebas"><b>04</b> Ejecutar y probar</a>
+  </nav>
+ </div>
+</header>
+<main class="shell">
+<noscript><div class="callout">Abre esta guía con JavaScript habilitado para ver el contador. El proyecto incluye el código y las instrucciones en LEEME.md.</div></noscript>
+<section class="view" id="contador">
+ <div class="eyebrow">HU-03 · Agenda médica</div>
+ <h1>¿Qué horas cuentan como cita?</h1>
+ <p class="lead" id="contexto">La Dra. Peña tiene dos citas confirmadas y una retención temporal durante el día. Sigue el <code>for</code> para ver por qué las 11:00 quedan fuera del total.</p>
+ <div class="controls">
+  <div class="control"><span>Turno</span><div class="segments" role="group" aria-label="Turno"><button data-turno="DIA" aria-pressed="true">Día</button><button data-turno="TARDE" aria-pressed="false">Tarde</button></div></div>
+  <div class="control"><span>Contar</span><div class="segments" role="group" aria-label="Estado buscado"><button data-state="RESERVADO" aria-pressed="true">Reservados</button><button data-state="DISPONIBLE" aria-pressed="false">Disponibles</button></div></div>
+ </div>
+ <div class="overview">
+  <div class="panel">
+   <div class="person"><span class="face">DP</span><div><h2>Dra. Diana Peña</h2><small>Ginecología · 22 de diciembre de 2026</small></div></div>
+   <div class="titles" aria-hidden="true"><span>Hora</span><span>Estado</span><span>Acumulado</span></div>
+   <div id="agenda" role="group" aria-label="Selecciona una hora para examinar el conteo"></div>
+   <div class="hint">Elige una fila para ver cómo cambia el contador al procesar esa hora. Las citas confirmadas aparecen tachadas.</div>
+  </div>
+  <div class="panel inspector">
+   <div class="pair"><h2 id="where">Dentro del servicio</h2><div class="trail" id="stage"></div></div>
+   <pre id="loop" tabindex="0" aria-label="Código Java de contarPorEstado"><code><span class="ln" data-i="0"><span class="kd">private</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">contarPorEstado</span><span class="p">(</span><span class="n">List</span><span class="o">&lt;</span><span class="n">Horario</span><span class="o">&gt;</span><span class="w"> </span><span class="n">bloques</span><span class="p">,</span><span class="w"> </span><span class="n">ReglaHorario</span><span class="p">.</span><span class="na">Estado</span><span class="w"> </span><span class="n">buscado</span><span class="p">)</span><span class="w"> </span><span class="p">{</span></span>
+<span class="ln" data-i="1"><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">total</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span></span>
+<span class="ln" data-i="2"><span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">Horario</span><span class="w"> </span><span class="n">horario</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">bloques</span><span class="p">)</span><span class="w"> </span><span class="p">{</span></span>
+<span class="ln" data-i="3"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">horario</span><span class="p">.</span><span class="na">estado</span><span class="p">()</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">buscado</span><span class="p">)</span><span class="w"> </span><span class="p">{</span></span>
+<span class="ln" data-i="4"><span class="w">            </span><span class="n">total</span><span class="o">++</span><span class="p">;</span></span>
+<span class="ln" data-i="5"><span class="w">        </span><span class="p">}</span></span>
+<span class="ln" data-i="6"><span class="w">    </span><span class="p">}</span></span>
+<span class="ln" data-i="7"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">total</span><span class="p">;</span></span>
+<span class="ln" data-i="8"><span class="p">}</span></span></code></pre>
+   <div class="compare" aria-live="polite" aria-atomic="true">
+    <div id="expr" class="expr"></div><p id="why"></p>
+   </div>
+   <div class="btns bottom">
+    <button id="reset" title="Volver al inicio">Reiniciar</button>
+    <button id="back">Anterior</button>
+    <button id="next" class="primary">Siguiente hora</button>
+   </div>
+  </div>
+ </div>
+ <div class="panel result">
+  <span class="method">GET</span>
+  <div><small>Respuesta final de la API · HTTP 200</small><code id="route"></code></div>
+  <output class="score" id="answer" aria-label="Resultado final"></output>
+ </div>
+ <div class="outro"><p>Esta guía reproduce respuestas guardadas del servidor local. Puedes consultarla sin conexión. Los datos son ficticios.</p><a href="#recorrido" class="action primary">Seguir la petición →</a></div>
+</section>
+<section id="recorrido" class="view read" hidden>
+ <div class="eyebrow">Lectura guiada · GET</div>
+ <h1>Del navegador al número 2</h1>
+ <p class="lead">Sigue una consulta de principio a fin. Usaremos siempre el mismo médico, la misma fecha y el turno de día.</p>
+ <div class="block">
+  <h2><span class="index">01</span>El navegador pide el total</h2>
+  <pre tabindex="0" class="urls" style="white-space:pre-wrap"><code>GET /api/medicos/9/horarios/total-reservados?fecha=2026-12-22&amp;turno=DIA</code></pre>
+  <p>Al abrir la dirección, el navegador envía una petición <code>GET</code>. Este método consulta datos. Ninguna de las cinco rutas de este ejercicio crea o modifica citas.</p>
+  <table>
+   <thead><tr><th>Parte de la URL</th><th>En Java</th><th>Para qué se usa</th></tr></thead>
+   <tbody>
+    <tr><td><code>9</code></td><td><code>int id</code></td><td>Identifica a Diana Peña.</td></tr>
+    <tr><td><code>fecha=2026-12-22</code></td><td><code>LocalDate fecha</code></td><td>Elige el día del ejemplo.</td></tr>
+    <tr><td><code>turno=DIA</code></td><td><code>Turno turno</code></td><td>Selecciona el turno de 08:00 a 11:30.</td></tr>
+   </tbody>
+  </table>
+  <p>El signo <code>?</code> inicia los parámetros de consulta. El símbolo <code>&amp;</code> separa la fecha del turno.</p>
+ </div>
+ <div class="block">
+  <h2><span class="index">02</span>El controlador recibe la petición</h2>
+  <p>En <strong>AgendaController</strong>, <code>@RestController</code> indica que los resultados de los métodos se escriben en la respuesta HTTP. La ruta base <code>/api</code> proviene de <code>@RequestMapping</code>.</p>
+  <pre tabindex="0"><code><span class="nd">@GetMapping</span><span class="p">(</span><span class="s">"/medicos/{id}/horarios/total-reservados"</span><span class="p">)</span>
+<span class="kd">public</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">totalReservados</span><span class="p">(</span>
+<span class="w">        </span><span class="nd">@PathVariable</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">id</span><span class="p">,</span>
+<span class="w">        </span><span class="nd">@RequestParam</span><span class="w"> </span><span class="nd">@DateTimeFormat</span><span class="p">(</span><span class="n">iso</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DateTimeFormat</span><span class="p">.</span><span class="na">ISO</span><span class="p">.</span><span class="na">DATE</span><span class="p">)</span><span class="w"> </span><span class="n">LocalDate</span><span class="w"> </span><span class="n">fecha</span><span class="p">,</span>
+<span class="w">        </span><span class="nd">@RequestParam</span><span class="p">(</span><span class="n">defaultValue</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"DIA"</span><span class="p">)</span><span class="w"> </span><span class="n">AgendaService</span><span class="p">.</span><span class="na">Turno</span><span class="w"> </span><span class="n">turno</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">validarMedico</span><span class="p">(</span><span class="n">id</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">agenda</span><span class="p">.</span><span class="na">contarReservados</span><span class="p">(</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">fecha</span><span class="p">,</span><span class="w"> </span><span class="n">turno</span><span class="p">);</span>
+<span class="p">}</span></code></pre>
+  <ul>
+   <li><code>@GetMapping</code> conecta esta ruta GET con el método <code>totalReservados</code>.</li>
+   <li><code>@PathVariable</code> coloca el número de la ruta en la variable <code>id</code>.</li>
+   <li><code>@RequestParam</code> lee los parámetros. <code>@DateTimeFormat</code> indica el formato de fecha y <code>defaultValue</code> usa DIA si omites el turno.</li>
+   <li><code>validarMedico(id)</code> verifica que el médico figure en el catálogo. Un médico con agenda vacía devuelve 0. Un ID desconocido produce HTTP 404.</li>
+   <li><code>agenda</code> es la instancia de <code>AgendaService</code> que Spring entrega al constructor. La última línea llama al servicio y devuelve su resultado.</li>
+  </ul>
+  <details><summary>Ver la validación que comparten las tres consultas de agenda</summary><pre tabindex="0"><code><span class="kd">private</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">validarMedico</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">id</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">agenda</span><span class="p">.</span><span class="na">existeMedico</span><span class="p">(</span><span class="n">id</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">throw</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">ResponseStatusException</span><span class="p">(</span><span class="n">HttpStatus</span><span class="p">.</span><span class="na">NOT_FOUND</span><span class="p">,</span><span class="w"> </span><span class="s">"Médico inexistente"</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre><p>El operador <code>!</code> invierte el resultado de <code>existeMedico</code>. Si la búsqueda falla, <code>throw</code> interrumpe la ejecución y Spring genera la respuesta de error.</p></details>
+ </div>
+ <div class="block">
+  <h2><span class="index">03</span>El servicio elige qué contar</h2>
+  <p>En <strong>AgendaService</strong>, <code>@Service</code> hace que Spring cree y gestione esta clase. El primer paso obtiene los ocho horarios del médico. El segundo envía esa lista y el estado buscado al contador.</p>
+  <pre tabindex="0"><code><span class="kd">public</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">contarReservados</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">medicoId</span><span class="p">,</span><span class="w"> </span><span class="n">LocalDate</span><span class="w"> </span><span class="n">fecha</span><span class="p">,</span><span class="w"> </span><span class="n">Turno</span><span class="w"> </span><span class="n">turno</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">List</span><span class="o">&lt;</span><span class="n">Horario</span><span class="o">&gt;</span><span class="w"> </span><span class="n">bloques</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">horarios</span><span class="p">(</span><span class="n">medicoId</span><span class="p">,</span><span class="w"> </span><span class="n">fecha</span><span class="p">,</span><span class="w"> </span><span class="n">turno</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">contarPorEstado</span><span class="p">(</span><span class="n">bloques</span><span class="p">,</span><span class="w"> </span><span class="n">ReglaHorario</span><span class="p">.</span><span class="na">Estado</span><span class="p">.</span><span class="na">RESERVADO</span><span class="p">);</span>
+<span class="p">}</span></code></pre>
+  <p><code>List&lt;Horario&gt;</code> es una lista de objetos de tipo <code>Horario</code>. Cada objeto guarda una hora y un estado. <code>ReglaHorario.Estado.RESERVADO</code> es una constante del enum, el conjunto de valores posibles.</p>
+  <details><summary>Comparar con el conteo de disponibles de la sesión anterior</summary><pre tabindex="0"><code><span class="kd">public</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">contarDisponibles</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">medicoId</span><span class="p">,</span><span class="w"> </span><span class="n">LocalDate</span><span class="w"> </span><span class="n">fecha</span><span class="p">,</span><span class="w"> </span><span class="n">Turno</span><span class="w"> </span><span class="n">turno</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">List</span><span class="o">&lt;</span><span class="n">Horario</span><span class="o">&gt;</span><span class="w"> </span><span class="n">bloques</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">horarios</span><span class="p">(</span><span class="n">medicoId</span><span class="p">,</span><span class="w"> </span><span class="n">fecha</span><span class="p">,</span><span class="w"> </span><span class="n">turno</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">contarPorEstado</span><span class="p">(</span><span class="n">bloques</span><span class="p">,</span><span class="w"> </span><span class="n">ReglaHorario</span><span class="p">.</span><span class="na">Estado</span><span class="p">.</span><span class="na">DISPONIBLE</span><span class="p">);</span>
+<span class="p">}</span></code></pre><p>Observa el segundo argumento de <code>contarPorEstado</code>. Cambiar ese argumento permite reutilizar el mismo recorrido. Si ambos métodos tuvieran copias del ciclo, una corrección común tendría que hacerse dos veces.</p></details>
+ </div>
+ <div class="block">
+  <h2><span class="index">04</span>La agenda asigna un estado a cada hora</h2>
+  <p>Antes de contar, <code>horarios</code> construye los bloques desde las 08:00 o las 14:00. El primer bloque suma cero minutos, el segundo suma 30 y el último suma 210. Para cada uno llama a <strong>ReglaHorario.decidir</strong>.</p>
+  <pre tabindex="0"><code><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="n">Estado</span><span class="w"> </span><span class="nf">decidir</span><span class="p">(</span><span class="kt">boolean</span><span class="w"> </span><span class="n">atiende</span><span class="p">,</span><span class="w"> </span><span class="kt">boolean</span><span class="w"> </span><span class="n">hayCita</span><span class="p">,</span><span class="w"> </span><span class="kt">boolean</span><span class="w"> </span><span class="n">retencionVigente</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// El primer return que se ejecuta termina la decisión para esta hora.</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">atiende</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">Estado</span><span class="p">.</span><span class="na">SIN_ATENCION</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">hayCita</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">Estado</span><span class="p">.</span><span class="na">RESERVADO</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">retencionVigente</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">Estado</span><span class="p">.</span><span class="na">EN_RESERVA</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">Estado</span><span class="p">.</span><span class="na">DISPONIBLE</span><span class="p">;</span>
+<span class="p">}</span></code></pre>
+  <p>A las 11:00 la médica atiende, el paciente aún no confirma y la retención sigue vigente. Los argumentos son <code>true, false, true</code>. El tercer <code>if</code> devuelve <code>EN_RESERVA</code>.</p>
+  <details><summary>Entender cómo Java construye el catálogo y los turnos</summary>
+  <ul>
+    <li><code>List.of(...)</code> construye las listas fijas de especialidades y médicos utilizadas aquí. <code>new ArrayList&lt;&gt;()</code> crea una lista a la que se añade cada bloque con <code>add</code>.</li>
+    <li>Un <code>record</code> agrupa datos. Al escribir <code>new Horario("08:00", estado)</code> se crea un bloque. <code>hora()</code> y <code>estado()</code> permiten leer sus valores.</li>
+    <li><code>stream()</code> inicia un recorrido sobre los elementos del catálogo. En <code>anyMatch(m -&gt; m.id() == id)</code>, la letra <code>m</code> representa al médico que se está revisando. Basta una coincidencia para obtener <code>true</code>.</li>
+    <li><code>filter(...).toList()</code> reúne en una lista los médicos cuya especialidad coincide con el ID solicitado.</li>
+    <li>En <code>turno == Turno.DIA ? 8 : 14</code>, el operador ternario elige las 8 si la condición es verdadera y las 14 en el otro caso. <code>plusMinutes</code> avanza de media hora en media hora.</li>
+    <li><code>&amp;&amp;</code> exige que se cumplan ambas condiciones. <code>||</code> exige al menos una. La comparación <code>fecha.equals(FECHA_EJEMPLO)</code> verifica si las fechas representan el mismo día.</li>
+   </ul></details>
+  <div class="callout">Cada bloque permanece en la lista. Así la pantalla puede seguir mostrando los ocho horarios, incluso si algunos están ocupados.</div>
+ </div>
+ <div class="block">
+  <h2><span class="index">05</span>El contador recorre los ocho bloques</h2>
+  <pre tabindex="0"><code><span class="kd">private</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">contarPorEstado</span><span class="p">(</span><span class="n">List</span><span class="o">&lt;</span><span class="n">Horario</span><span class="o">&gt;</span><span class="w"> </span><span class="n">bloques</span><span class="p">,</span><span class="w"> </span><span class="n">ReglaHorario</span><span class="p">.</span><span class="na">Estado</span><span class="w"> </span><span class="n">buscado</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">total</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">Horario</span><span class="w"> </span><span class="n">horario</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">bloques</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">horario</span><span class="p">.</span><span class="na">estado</span><span class="p">()</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">buscado</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">total</span><span class="o">++</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">total</span><span class="p">;</span>
+<span class="p">}</span></code></pre>
+  <ol>
+   <li><code>private</code> indica que el método es de uso interno. Los métodos públicos le dicen qué debe buscar.</li>
+   <li><code>int total = 0</code> crea un contador nuevo al comienzo de cada llamada.</li>
+   <li>El <code>for</code> toma un <code>Horario</code> de la lista en cada vuelta. <code>horario.estado()</code> lee su estado.</li>
+   <li>El operador <code>==</code> comprueba si es la misma constante del enum que <code>buscado</code>. Si coincide, <code>total++</code> suma una unidad.</li>
+   <li>El <code>return</code> se ejecuta al terminar el ciclo. Si estuviera dentro, el recorrido podría terminar después del primer bloque.</li>
+  </ol>
+  <p>Este método recorre los bloques que ya se calcularon. La condición <code>hayCita</code> se evalúa en <code>decidir</code>, sin volver a calcularla en el contador.</p>
+ </div>
+ <div class="block">
+  <h2><span class="index">06</span>Spring devuelve el resultado</h2>
+  <p>Las 08:00 y las 08:30 suman una unidad cada una. Las demás horas dejan el total en 2. La respuesta contiene un número JSON que se puede mostrar directamente.</p>
+  <pre><code>HTTP 200 OK
+Content-Type: application/json
+
+2</code></pre>
+  <p>En esta práctica una cita equivale a un bloque de 30 minutos. Si una cita futura pudiera ocupar varios bloques, el sistema tendría que contar los identificadores únicos de las citas confirmadas.</p>
+  <div class="btns"><a class="action" href="#contador">Ver el contador</a><a class="action primary" href="#codigo">Leer las clases completas →</a></div>
+ </div>
+</section>
+<section id="codigo" class="view" hidden>
+ <div class="eyebrow">Código del proyecto</div>
+ <h1>Lee una clase a la vez</h1>
+ <p class="lead">Elige un archivo para ver el contenido que incluye el ZIP. Empieza por <code>AgendaController</code> y sigue las llamadas a <code>AgendaService</code> y <code>ReglaHorario</code>.</p>
+ <div class="block">
+  <div class="tool"><select aria-label="Elegir archivo de código" id="file"><optgroup label="API y reglas"><option value="0">AgendaController.java</option><option value="1">AgendaService.java</option><option value="2">ReglaHorario.java</option><option value="3">ClinexaApplication.java</option></optgroup><optgroup label="Configuración"><option value="4">application.properties</option><option value="5">pom.xml</option></optgroup><optgroup label="Pruebas con JUnit"><option value="6">ConteoAgendaTest.java</option><option value="7">AgendaControllerTest.java</option><option value="8">ReglaHorarioTest.java</option><option value="9">AgendaServiceTest.java</option></optgroup><optgroup label="Ejemplo independiente"><option value="10">Clinexa01.java</option></optgroup></select><span id="copyStatus" aria-live="polite" style="font-size:13px;color:var(--teal)"></span><button id="copy">Copiar código</button></div>
+  <div id="sources"><article class="source" id="src0"><h3>Recibe solicitudes</h3><p>Empieza en totalReservados. Spring transforma la URL en parámetros de Java. El controlador valida el ID del médico y entrega el resultado al cliente.</p><div class="filepath">src/main/java/pe/clinexa/AgendaController.java</div><pre tabindex="0"><code><span class="kn">package</span><span class="w"> </span><span class="nn">pe.clinexa</span><span class="p">;</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.time.LocalDate</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.util.List</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">org.springframework.format.annotation.DateTimeFormat</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">org.springframework.http.HttpStatus</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">org.springframework.web.bind.annotation.GetMapping</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">org.springframework.web.bind.annotation.PathVariable</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">org.springframework.web.bind.annotation.RequestMapping</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">org.springframework.web.bind.annotation.RequestParam</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">org.springframework.web.bind.annotation.RestController</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">org.springframework.web.server.ResponseStatusException</span><span class="p">;</span>
+
+<span class="c1">// Spring convierte los valores que devuelven estos métodos en respuestas HTTP.</span>
+<span class="nd">@RestController</span>
+<span class="nd">@RequestMapping</span><span class="p">(</span><span class="s">"/api"</span><span class="p">)</span>
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">AgendaController</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">AgendaService</span><span class="w"> </span><span class="n">agenda</span><span class="p">;</span>
+
+<span class="w">    </span><span class="c1">// Spring entrega aquí el servicio que usaremos en las cinco consultas.</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="nf">AgendaController</span><span class="p">(</span><span class="n">AgendaService</span><span class="w"> </span><span class="n">agenda</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">this</span><span class="p">.</span><span class="na">agenda</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">agenda</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="nd">@GetMapping</span><span class="p">(</span><span class="s">"/especialidades"</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">AgendaService</span><span class="p">.</span><span class="na">Especialidad</span><span class="o">&gt;</span><span class="w"> </span><span class="nf">especialidades</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">agenda</span><span class="p">.</span><span class="na">especialidades</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="nd">@GetMapping</span><span class="p">(</span><span class="s">"/especialidades/{id}/medicos"</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">AgendaService</span><span class="p">.</span><span class="na">Medico</span><span class="o">&gt;</span><span class="w"> </span><span class="nf">medicos</span><span class="p">(</span><span class="nd">@PathVariable</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">id</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">agenda</span><span class="p">.</span><span class="na">existeEspecialidad</span><span class="p">(</span><span class="n">id</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">throw</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">ResponseStatusException</span><span class="p">(</span><span class="n">HttpStatus</span><span class="p">.</span><span class="na">NOT_FOUND</span><span class="p">,</span><span class="w"> </span><span class="s">"Especialidad inexistente"</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">agenda</span><span class="p">.</span><span class="na">medicosDe</span><span class="p">(</span><span class="n">id</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">// Devuelve todos los bloques. La interfaz puede tachar las horas ya reservadas.</span>
+<span class="w">    </span><span class="nd">@GetMapping</span><span class="p">(</span><span class="s">"/medicos/{id}/horarios"</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">AgendaService</span><span class="p">.</span><span class="na">Horario</span><span class="o">&gt;</span><span class="w"> </span><span class="nf">horarios</span><span class="p">(</span>
+<span class="w">            </span><span class="nd">@PathVariable</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">id</span><span class="p">,</span>
+<span class="w">            </span><span class="nd">@RequestParam</span><span class="w"> </span><span class="nd">@DateTimeFormat</span><span class="p">(</span><span class="n">iso</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DateTimeFormat</span><span class="p">.</span><span class="na">ISO</span><span class="p">.</span><span class="na">DATE</span><span class="p">)</span><span class="w"> </span><span class="n">LocalDate</span><span class="w"> </span><span class="n">fecha</span><span class="p">,</span>
+<span class="w">            </span><span class="nd">@RequestParam</span><span class="p">(</span><span class="n">defaultValue</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"DIA"</span><span class="p">)</span><span class="w"> </span><span class="n">AgendaService</span><span class="p">.</span><span class="na">Turno</span><span class="w"> </span><span class="n">turno</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">validarMedico</span><span class="p">(</span><span class="n">id</span><span class="p">);</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">agenda</span><span class="p">.</span><span class="na">horarios</span><span class="p">(</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">fecha</span><span class="p">,</span><span class="w"> </span><span class="n">turno</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="nd">@GetMapping</span><span class="p">(</span><span class="s">"/medicos/{id}/horarios/total-disponibles"</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">totalDisponibles</span><span class="p">(</span>
+<span class="w">            </span><span class="nd">@PathVariable</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">id</span><span class="p">,</span>
+<span class="w">            </span><span class="nd">@RequestParam</span><span class="w"> </span><span class="nd">@DateTimeFormat</span><span class="p">(</span><span class="n">iso</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DateTimeFormat</span><span class="p">.</span><span class="na">ISO</span><span class="p">.</span><span class="na">DATE</span><span class="p">)</span><span class="w"> </span><span class="n">LocalDate</span><span class="w"> </span><span class="n">fecha</span><span class="p">,</span>
+<span class="w">            </span><span class="nd">@RequestParam</span><span class="p">(</span><span class="n">defaultValue</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"DIA"</span><span class="p">)</span><span class="w"> </span><span class="n">AgendaService</span><span class="p">.</span><span class="na">Turno</span><span class="w"> </span><span class="n">turno</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">validarMedico</span><span class="p">(</span><span class="n">id</span><span class="p">);</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">agenda</span><span class="p">.</span><span class="na">contarDisponibles</span><span class="p">(</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">fecha</span><span class="p">,</span><span class="w"> </span><span class="n">turno</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">// HU-03. Spring lee el ID de la ruta, y la fecha y el turno de la consulta.</span>
+<span class="w">    </span><span class="nd">@GetMapping</span><span class="p">(</span><span class="s">"/medicos/{id}/horarios/total-reservados"</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">totalReservados</span><span class="p">(</span>
+<span class="w">            </span><span class="nd">@PathVariable</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">id</span><span class="p">,</span>
+<span class="w">            </span><span class="nd">@RequestParam</span><span class="w"> </span><span class="nd">@DateTimeFormat</span><span class="p">(</span><span class="n">iso</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DateTimeFormat</span><span class="p">.</span><span class="na">ISO</span><span class="p">.</span><span class="na">DATE</span><span class="p">)</span><span class="w"> </span><span class="n">LocalDate</span><span class="w"> </span><span class="n">fecha</span><span class="p">,</span>
+<span class="w">            </span><span class="nd">@RequestParam</span><span class="p">(</span><span class="n">defaultValue</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"DIA"</span><span class="p">)</span><span class="w"> </span><span class="n">AgendaService</span><span class="p">.</span><span class="na">Turno</span><span class="w"> </span><span class="n">turno</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">validarMedico</span><span class="p">(</span><span class="n">id</span><span class="p">);</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">agenda</span><span class="p">.</span><span class="na">contarReservados</span><span class="p">(</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">fecha</span><span class="p">,</span><span class="w"> </span><span class="n">turno</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">// Las tres consultas de agenda devuelven 404 si el ID no está en el catálogo.</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">validarMedico</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">id</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">agenda</span><span class="p">.</span><span class="na">existeMedico</span><span class="p">(</span><span class="n">id</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">throw</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">ResponseStatusException</span><span class="p">(</span><span class="n">HttpStatus</span><span class="p">.</span><span class="na">NOT_FOUND</span><span class="p">,</span><span class="w"> </span><span class="s">"Médico inexistente"</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></article><article class="source" id="src1" hidden><h3>Calcula los totales</h3><p>Busca los dos métodos de conteo al final del archivo. Ambos piden los mismos bloques y le indican a contarPorEstado qué valor del enum debe sumar.</p><div class="filepath">src/main/java/pe/clinexa/AgendaService.java</div><pre tabindex="0"><code><span class="kn">package</span><span class="w"> </span><span class="nn">pe.clinexa</span><span class="p">;</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.time.LocalDate</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.time.LocalTime</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.time.format.DateTimeFormatter</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.util.ArrayList</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.util.List</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">org.springframework.stereotype.Service</span><span class="p">;</span>
+
+<span class="nd">@Service</span>
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">AgendaService</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// Cada record reúne los datos de un resultado que la API puede devolver.</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">record</span> <span class="nc">Especialidad</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">nombre</span><span class="p">)</span><span class="w"> </span><span class="p">{}</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">record</span> <span class="nc">Medico</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">nombre</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">especialidadId</span><span class="p">)</span><span class="w"> </span><span class="p">{}</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">record</span> <span class="nc">Horario</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">hora</span><span class="p">,</span><span class="w"> </span><span class="n">ReglaHorario</span><span class="p">.</span><span class="na">Estado</span><span class="w"> </span><span class="n">estado</span><span class="p">)</span><span class="w"> </span><span class="p">{}</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">enum</span><span class="w"> </span><span class="n">Turno</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">DIA</span><span class="p">,</span><span class="w"> </span><span class="n">TARDE</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">LocalDate</span><span class="w"> </span><span class="n">FECHA_EJEMPLO</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LocalDate</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="mi">2026</span><span class="p">,</span><span class="w"> </span><span class="mi">12</span><span class="p">,</span><span class="w"> </span><span class="mi">22</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">DateTimeFormatter</span><span class="w"> </span><span class="n">FORMATO_HORA</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DateTimeFormatter</span><span class="p">.</span><span class="na">ofPattern</span><span class="p">(</span><span class="s">"HH:mm"</span><span class="p">);</span>
+
+<span class="w">    </span><span class="c1">// Catálogo ficticio en memoria. Los números son identificadores, no posiciones.</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">Especialidad</span><span class="o">&gt;</span><span class="w"> </span><span class="n">especialidades</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">List</span><span class="p">.</span><span class="na">of</span><span class="p">(</span>
+<span class="w">            </span><span class="k">new</span><span class="w"> </span><span class="n">Especialidad</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="s">"Medicina general"</span><span class="p">),</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Especialidad</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="s">"Pediatría"</span><span class="p">),</span>
+<span class="w">            </span><span class="k">new</span><span class="w"> </span><span class="n">Especialidad</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="s">"Dermatología"</span><span class="p">),</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Especialidad</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="s">"Cardiología"</span><span class="p">),</span>
+<span class="w">            </span><span class="k">new</span><span class="w"> </span><span class="n">Especialidad</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="s">"Ginecología"</span><span class="p">),</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Especialidad</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span><span class="w"> </span><span class="s">"Oftalmología"</span><span class="p">));</span>
+
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">Medico</span><span class="o">&gt;</span><span class="w"> </span><span class="n">medicos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">List</span><span class="p">.</span><span class="na">of</span><span class="p">(</span>
+<span class="w">            </span><span class="k">new</span><span class="w"> </span><span class="n">Medico</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="s">"Valeria Ríos"</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Medico</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="s">"Bruno Cabrera"</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">),</span>
+<span class="w">            </span><span class="k">new</span><span class="w"> </span><span class="n">Medico</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="s">"Mateo Silva"</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">),</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Medico</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="s">"Arturo Medina"</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">),</span>
+<span class="w">            </span><span class="k">new</span><span class="w"> </span><span class="n">Medico</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="s">"Lucía Vega"</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">),</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Medico</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span><span class="w"> </span><span class="s">"Fernanda Díaz"</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">),</span>
+<span class="w">            </span><span class="k">new</span><span class="w"> </span><span class="n">Medico</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span><span class="w"> </span><span class="s">"Ana Acosta"</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">),</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Medico</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="s">"Pedro Flores"</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">),</span>
+<span class="w">            </span><span class="k">new</span><span class="w"> </span><span class="n">Medico</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span><span class="w"> </span><span class="s">"Diana Peña"</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">),</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Medico</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="s">"Martín Vargas"</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">),</span>
+<span class="w">            </span><span class="k">new</span><span class="w"> </span><span class="n">Medico</span><span class="p">(</span><span class="mi">11</span><span class="p">,</span><span class="w"> </span><span class="s">"Isabel Gil"</span><span class="p">,</span><span class="w"> </span><span class="mi">6</span><span class="p">),</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Medico</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span><span class="w"> </span><span class="s">"César Paredes"</span><span class="p">,</span><span class="w"> </span><span class="mi">6</span><span class="p">));</span>
+
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">Especialidad</span><span class="o">&gt;</span><span class="w"> </span><span class="nf">especialidades</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">especialidades</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">boolean</span><span class="w"> </span><span class="nf">existeEspecialidad</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">id</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">especialidades</span><span class="p">.</span><span class="na">stream</span><span class="p">().</span><span class="na">anyMatch</span><span class="p">(</span><span class="n">e</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="na">id</span><span class="p">()</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">id</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">Medico</span><span class="o">&gt;</span><span class="w"> </span><span class="nf">medicosDe</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">especialidadId</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">medicos</span><span class="p">.</span><span class="na">stream</span><span class="p">().</span><span class="na">filter</span><span class="p">(</span><span class="n">m</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">m</span><span class="p">.</span><span class="na">especialidadId</span><span class="p">()</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">especialidadId</span><span class="p">).</span><span class="na">toList</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">boolean</span><span class="w"> </span><span class="nf">existeMedico</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">id</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">medicos</span><span class="p">.</span><span class="na">stream</span><span class="p">().</span><span class="na">anyMatch</span><span class="p">(</span><span class="n">m</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">m</span><span class="p">.</span><span class="na">id</span><span class="p">()</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">id</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">Horario</span><span class="o">&gt;</span><span class="w"> </span><span class="nf">horarios</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">medicoId</span><span class="p">,</span><span class="w"> </span><span class="n">LocalDate</span><span class="w"> </span><span class="n">fecha</span><span class="p">,</span><span class="w"> </span><span class="n">Turno</span><span class="w"> </span><span class="n">turno</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// Solo la Dra. Peña tiene citas y pausas en la fecha del ejemplo.</span>
+<span class="w">        </span><span class="kt">boolean</span><span class="w"> </span><span class="n">esEjemplo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">medicoId</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">9</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">fecha</span><span class="p">.</span><span class="na">equals</span><span class="p">(</span><span class="n">FECHA_EJEMPLO</span><span class="p">);</span>
+<span class="w">        </span><span class="n">LocalTime</span><span class="w"> </span><span class="n">inicio</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LocalTime</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="n">turno</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">Turno</span><span class="p">.</span><span class="na">DIA</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="mi">8</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="mi">14</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+<span class="w">        </span><span class="n">List</span><span class="o">&lt;</span><span class="n">Horario</span><span class="o">&gt;</span><span class="w"> </span><span class="n">bloques</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">ArrayList</span><span class="o">&lt;&gt;</span><span class="p">();</span>
+
+<span class="w">        </span><span class="c1">// Ocho comienzos de consulta, separados por 30 minutos.</span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">bloque</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">bloque</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">8</span><span class="p">;</span><span class="w"> </span><span class="n">bloque</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">String</span><span class="w"> </span><span class="n">hora</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">inicio</span><span class="p">.</span><span class="na">plusMinutes</span><span class="p">(</span><span class="n">bloque</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">30L</span><span class="p">).</span><span class="na">format</span><span class="p">(</span><span class="n">FORMATO_HORA</span><span class="p">);</span>
+<span class="w">            </span><span class="kt">boolean</span><span class="w"> </span><span class="n">atiende</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">!</span><span class="p">(</span><span class="n">esEjemplo</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="p">(</span><span class="s">"09:30"</span><span class="p">.</span><span class="na">equals</span><span class="p">(</span><span class="n">hora</span><span class="p">)</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="s">"10:00"</span><span class="p">.</span><span class="na">equals</span><span class="p">(</span><span class="n">hora</span><span class="p">)));</span>
+<span class="w">            </span><span class="kt">boolean</span><span class="w"> </span><span class="n">hayCita</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">esEjemplo</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="p">(</span><span class="s">"08:00"</span><span class="p">.</span><span class="na">equals</span><span class="p">(</span><span class="n">hora</span><span class="p">)</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="s">"08:30"</span><span class="p">.</span><span class="na">equals</span><span class="p">(</span><span class="n">hora</span><span class="p">));</span>
+<span class="w">            </span><span class="kt">boolean</span><span class="w"> </span><span class="n">retencion</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">esEjemplo</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="s">"11:00"</span><span class="p">.</span><span class="na">equals</span><span class="p">(</span><span class="n">hora</span><span class="p">);</span>
+
+<span class="w">            </span><span class="n">ReglaHorario</span><span class="p">.</span><span class="na">Estado</span><span class="w"> </span><span class="n">estado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ReglaHorario</span><span class="p">.</span><span class="na">decidir</span><span class="p">(</span><span class="n">atiende</span><span class="p">,</span><span class="w"> </span><span class="n">hayCita</span><span class="p">,</span><span class="w"> </span><span class="n">retencion</span><span class="p">);</span>
+<span class="w">            </span><span class="n">bloques</span><span class="p">.</span><span class="na">add</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">Horario</span><span class="p">(</span><span class="n">hora</span><span class="p">,</span><span class="w"> </span><span class="n">estado</span><span class="p">));</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">bloques</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">// HU-02. Seleccionamos el estado que corresponde a una hora libre.</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">contarDisponibles</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">medicoId</span><span class="p">,</span><span class="w"> </span><span class="n">LocalDate</span><span class="w"> </span><span class="n">fecha</span><span class="p">,</span><span class="w"> </span><span class="n">Turno</span><span class="w"> </span><span class="n">turno</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">List</span><span class="o">&lt;</span><span class="n">Horario</span><span class="o">&gt;</span><span class="w"> </span><span class="n">bloques</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">horarios</span><span class="p">(</span><span class="n">medicoId</span><span class="p">,</span><span class="w"> </span><span class="n">fecha</span><span class="p">,</span><span class="w"> </span><span class="n">turno</span><span class="p">);</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">contarPorEstado</span><span class="p">(</span><span class="n">bloques</span><span class="p">,</span><span class="w"> </span><span class="n">ReglaHorario</span><span class="p">.</span><span class="na">Estado</span><span class="p">.</span><span class="na">DISPONIBLE</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">// HU-03. Solo se cuentan las citas confirmadas. Una retención es EN_RESERVA.</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">contarReservados</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">medicoId</span><span class="p">,</span><span class="w"> </span><span class="n">LocalDate</span><span class="w"> </span><span class="n">fecha</span><span class="p">,</span><span class="w"> </span><span class="n">Turno</span><span class="w"> </span><span class="n">turno</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">List</span><span class="o">&lt;</span><span class="n">Horario</span><span class="o">&gt;</span><span class="w"> </span><span class="n">bloques</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">horarios</span><span class="p">(</span><span class="n">medicoId</span><span class="p">,</span><span class="w"> </span><span class="n">fecha</span><span class="p">,</span><span class="w"> </span><span class="n">turno</span><span class="p">);</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">contarPorEstado</span><span class="p">(</span><span class="n">bloques</span><span class="p">,</span><span class="w"> </span><span class="n">ReglaHorario</span><span class="p">.</span><span class="na">Estado</span><span class="p">.</span><span class="na">RESERVADO</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">// Este único recorrido sirve para las dos consultas. La lista queda intacta.</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">contarPorEstado</span><span class="p">(</span><span class="n">List</span><span class="o">&lt;</span><span class="n">Horario</span><span class="o">&gt;</span><span class="w"> </span><span class="n">bloques</span><span class="p">,</span><span class="w"> </span><span class="n">ReglaHorario</span><span class="p">.</span><span class="na">Estado</span><span class="w"> </span><span class="n">buscado</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">total</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">Horario</span><span class="w"> </span><span class="n">horario</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">bloques</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">horario</span><span class="p">.</span><span class="na">estado</span><span class="p">()</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">buscado</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">total</span><span class="o">++</span><span class="p">;</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">total</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></article><article class="source" id="src2" hidden><h3>Asigna el estado</h3><p>El orden de los if fija la prioridad. El primer return termina el método para esa hora. El main de esta clase permite comprobar cinco casos desde la consola.</p><div class="filepath">src/main/java/pe/clinexa/ReglaHorario.java</div><pre tabindex="0"><code><span class="kn">package</span><span class="w"> </span><span class="nn">pe.clinexa</span><span class="p">;</span>
+
+<span class="c1">// Recibe tres hechos del mismo bloque y decide un solo estado.</span>
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">ReglaHorario</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">enum</span><span class="w"> </span><span class="n">Estado</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">SIN_ATENCION</span><span class="p">,</span><span class="w"> </span><span class="n">RESERVADO</span><span class="p">,</span><span class="w"> </span><span class="n">EN_RESERVA</span><span class="p">,</span><span class="w"> </span><span class="n">DISPONIBLE</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="n">Estado</span><span class="w"> </span><span class="nf">decidir</span><span class="p">(</span><span class="kt">boolean</span><span class="w"> </span><span class="n">atiende</span><span class="p">,</span><span class="w"> </span><span class="kt">boolean</span><span class="w"> </span><span class="n">hayCita</span><span class="p">,</span><span class="w"> </span><span class="kt">boolean</span><span class="w"> </span><span class="n">retencionVigente</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// El primer return que se ejecuta termina la decisión para esta hora.</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">atiende</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="n">Estado</span><span class="p">.</span><span class="na">SIN_ATENCION</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">hayCita</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="n">Estado</span><span class="p">.</span><span class="na">RESERVADO</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">retencionVigente</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="n">Estado</span><span class="p">.</span><span class="na">EN_RESERVA</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">Estado</span><span class="p">.</span><span class="na">DISPONIBLE</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">// Demostración opcional de la primera sesión. Se puede ejecutar sin Spring.</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">record</span> <span class="nc">Caso</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">ejemplo</span><span class="p">,</span><span class="w"> </span><span class="kt">boolean</span><span class="w"> </span><span class="n">atiende</span><span class="p">,</span><span class="w"> </span><span class="kt">boolean</span><span class="w"> </span><span class="n">cita</span><span class="p">,</span><span class="w"> </span><span class="kt">boolean</span><span class="w"> </span><span class="n">retencion</span><span class="p">,</span><span class="w"> </span><span class="n">Estado</span><span class="w"> </span><span class="n">esperado</span><span class="p">)</span><span class="w"> </span><span class="p">{}</span>
+<span class="w">        </span><span class="n">Caso</span><span class="o">[]</span><span class="w"> </span><span class="n">casos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">new</span><span class="w"> </span><span class="n">Caso</span><span class="p">(</span><span class="s">"08:00"</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w"> </span><span class="n">Estado</span><span class="p">.</span><span class="na">RESERVADO</span><span class="p">),</span>
+<span class="w">            </span><span class="k">new</span><span class="w"> </span><span class="n">Caso</span><span class="p">(</span><span class="s">"11:00"</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="n">Estado</span><span class="p">.</span><span class="na">EN_RESERVA</span><span class="p">),</span>
+<span class="w">            </span><span class="k">new</span><span class="w"> </span><span class="n">Caso</span><span class="p">(</span><span class="s">"09:00"</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w"> </span><span class="n">Estado</span><span class="p">.</span><span class="na">DISPONIBLE</span><span class="p">),</span>
+<span class="w">            </span><span class="k">new</span><span class="w"> </span><span class="n">Caso</span><span class="p">(</span><span class="s">"09:30"</span><span class="p">,</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w"> </span><span class="n">Estado</span><span class="p">.</span><span class="na">SIN_ATENCION</span><span class="p">),</span>
+<span class="w">            </span><span class="k">new</span><span class="w"> </span><span class="n">Caso</span><span class="p">(</span><span class="s">"Cita y retención"</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="n">Estado</span><span class="p">.</span><span class="na">RESERVADO</span><span class="p">)</span>
+<span class="w">        </span><span class="p">};</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">aciertos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">Caso</span><span class="w"> </span><span class="n">caso</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">casos</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">Estado</span><span class="w"> </span><span class="n">obtenido</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">decidir</span><span class="p">(</span><span class="n">caso</span><span class="p">.</span><span class="na">atiende</span><span class="p">(),</span><span class="w"> </span><span class="n">caso</span><span class="p">.</span><span class="na">cita</span><span class="p">(),</span><span class="w"> </span><span class="n">caso</span><span class="p">.</span><span class="na">retencion</span><span class="p">());</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">obtenido</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">caso</span><span class="p">.</span><span class="na">esperado</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">aciertos</span><span class="o">++</span><span class="p">;</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">printf</span><span class="p">(</span><span class="s">"%s | esperado %s | obtenido %s%n"</span><span class="p">,</span><span class="w"> </span><span class="n">caso</span><span class="p">.</span><span class="na">ejemplo</span><span class="p">(),</span><span class="w"> </span><span class="n">caso</span><span class="p">.</span><span class="na">esperado</span><span class="p">(),</span><span class="w"> </span><span class="n">obtenido</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">printf</span><span class="p">(</span><span class="s">"Reglas correctas %d de %d%n"</span><span class="p">,</span><span class="w"> </span><span class="n">aciertos</span><span class="p">,</span><span class="w"> </span><span class="n">casos</span><span class="p">.</span><span class="na">length</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></article><article class="source" id="src3" hidden><h3>Arranca el servidor</h3><p>SpringApplication.run inicia la aplicación. Spring crea el servicio y el controlador y entrega el servicio al constructor del controlador.</p><div class="filepath">src/main/java/pe/clinexa/ClinexaApplication.java</div><pre tabindex="0"><code><span class="kn">package</span><span class="w"> </span><span class="nn">pe.clinexa</span><span class="p">;</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">org.springframework.boot.SpringApplication</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">org.springframework.boot.autoconfigure.SpringBootApplication</span><span class="p">;</span>
+
+<span class="c1">// Punto de entrada de la API. Spring busca componentes en pe.clinexa y sus subpaquetes.</span>
+<span class="nd">@SpringBootApplication</span>
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">ClinexaApplication</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">SpringApplication</span><span class="p">.</span><span class="na">run</span><span class="p">(</span><span class="n">ClinexaApplication</span><span class="p">.</span><span class="na">class</span><span class="p">,</span><span class="w"> </span><span class="n">args</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></article><article class="source" id="src4" hidden><h3>Configura la dirección local</h3><p>La dirección 127.0.0.1 corresponde a tu equipo. Si cambias el puerto 8088, actualiza también baseUrl en Postman y los enlaces locales.</p><div class="filepath">src/main/resources/application.properties</div><pre tabindex="0"><code><span class="na">spring.application.name</span><span class="o">=</span><span class="s">clinexa-backend</span>
+<span class="c1"># El servidor de esta práctica se escucha desde el mismo equipo.</span>
+<span class="na">server.address</span><span class="o">=</span><span class="s">127.0.0.1</span>
+<span class="na">server.port</span><span class="o">=</span><span class="s">8088</span>
+<span class="na">spring.main.banner-mode</span><span class="o">=</span><span class="s">off</span></code></pre></article><article class="source" id="src5" hidden><h3>Declara las dependencias</h3><p>El proyecto usa Java 21. El starter web aporta las herramientas HTTP y JSON. JUnit se utiliza en las pruebas. El plugin de Spring Boot permite arrancar y empaquetar la API.</p><div class="filepath">pom.xml</div><pre tabindex="0"><code><span class="cp">&lt;?xml version="1.0" encoding="UTF-8"?&gt;</span>
+<span class="nt">&lt;project</span><span class="w"> </span><span class="na">xmlns=</span><span class="s">"http://maven.apache.org/POM/4.0.0"</span>
+<span class="w">         </span><span class="na">xmlns:xsi=</span><span class="s">"http://www.w3.org/2001/XMLSchema-instance"</span>
+<span class="w">         </span><span class="na">xsi:schemaLocation=</span><span class="s">"http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd"</span><span class="nt">&gt;</span>
+<span class="w">  </span><span class="nt">&lt;modelVersion&gt;</span>4.0.0<span class="nt">&lt;/modelVersion&gt;</span>
+<span class="w">  </span><span class="nt">&lt;parent&gt;</span>
+<span class="w">    </span><span class="nt">&lt;groupId&gt;</span>org.springframework.boot<span class="nt">&lt;/groupId&gt;</span>
+<span class="w">    </span><span class="nt">&lt;artifactId&gt;</span>spring-boot-starter-parent<span class="nt">&lt;/artifactId&gt;</span>
+<span class="w">    </span><span class="nt">&lt;version&gt;</span>3.5.16<span class="nt">&lt;/version&gt;</span>
+<span class="w">    </span><span class="nt">&lt;relativePath/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;/parent&gt;</span>
+<span class="w">  </span><span class="nt">&lt;groupId&gt;</span>pe.clinexa<span class="nt">&lt;/groupId&gt;</span>
+<span class="w">  </span><span class="nt">&lt;artifactId&gt;</span>clinexa-backend<span class="nt">&lt;/artifactId&gt;</span>
+<span class="w">  </span><span class="nt">&lt;version&gt;</span>0.3.0<span class="nt">&lt;/version&gt;</span>
+<span class="w">  </span><span class="nt">&lt;name&gt;</span>Clinexa<span class="nt">&lt;/name&gt;</span>
+<span class="w">  </span><span class="nt">&lt;description&gt;</span>Sprint<span class="w"> </span>1<span class="w"> </span>de<span class="w"> </span>Clinexa.<span class="w"> </span>Agenda<span class="w"> </span>y<span class="w"> </span>conteo<span class="w"> </span>de<span class="w"> </span>horarios<span class="w"> </span>disponibles<span class="w"> </span>y<span class="w"> </span>reservados.<span class="nt">&lt;/description&gt;</span>
+<span class="w">  </span><span class="nt">&lt;properties&gt;</span>
+<span class="w">    </span><span class="nt">&lt;java.version&gt;</span>21<span class="nt">&lt;/java.version&gt;</span>
+<span class="w">    </span><span class="nt">&lt;project.build.sourceEncoding&gt;</span>UTF-8<span class="nt">&lt;/project.build.sourceEncoding&gt;</span>
+<span class="w">  </span><span class="nt">&lt;/properties&gt;</span>
+<span class="w">  </span><span class="nt">&lt;dependencies&gt;</span>
+<span class="w">    </span><span class="nt">&lt;dependency&gt;</span>
+<span class="w">      </span><span class="nt">&lt;groupId&gt;</span>org.springframework.boot<span class="nt">&lt;/groupId&gt;</span>
+<span class="w">      </span><span class="nt">&lt;artifactId&gt;</span>spring-boot-starter-web<span class="nt">&lt;/artifactId&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/dependency&gt;</span>
+<span class="w">    </span><span class="nt">&lt;dependency&gt;</span>
+<span class="w">      </span><span class="nt">&lt;groupId&gt;</span>org.junit.jupiter<span class="nt">&lt;/groupId&gt;</span>
+<span class="w">      </span><span class="nt">&lt;artifactId&gt;</span>junit-jupiter<span class="nt">&lt;/artifactId&gt;</span>
+<span class="w">      </span><span class="nt">&lt;scope&gt;</span>test<span class="nt">&lt;/scope&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/dependency&gt;</span>
+<span class="w">  </span><span class="nt">&lt;/dependencies&gt;</span>
+<span class="w">  </span><span class="nt">&lt;build&gt;</span>
+<span class="w">    </span><span class="nt">&lt;plugins&gt;</span>
+<span class="w">      </span><span class="nt">&lt;plugin&gt;</span>
+<span class="w">        </span><span class="nt">&lt;groupId&gt;</span>org.springframework.boot<span class="nt">&lt;/groupId&gt;</span>
+<span class="w">        </span><span class="nt">&lt;artifactId&gt;</span>spring-boot-maven-plugin<span class="nt">&lt;/artifactId&gt;</span>
+<span class="w">        </span><span class="nt">&lt;configuration&gt;&lt;mainClass&gt;</span>pe.clinexa.ClinexaApplication<span class="nt">&lt;/mainClass&gt;&lt;/configuration&gt;</span>
+<span class="w">      </span><span class="nt">&lt;/plugin&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/plugins&gt;</span>
+<span class="w">  </span><span class="nt">&lt;/build&gt;</span>
+<span class="nt">&lt;/project&gt;</span></code></pre></article><article class="source" id="src6" hidden><h3>Comprueba los totales</h3><p>Cada @Test describe un caso independiente. En assertEquals, el primer dato es el valor esperado y el segundo es el resultado de ejecutar el método.</p><div class="filepath">src/test/java/pe/clinexa/ConteoAgendaTest.java</div><pre tabindex="0"><code><span class="kn">package</span><span class="w"> </span><span class="nn">pe.clinexa</span><span class="p">;</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.time.LocalDate</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">org.junit.jupiter.api.Test</span><span class="p">;</span>
+<span class="kn">import static</span><span class="w"> </span><span class="nn">org.junit.jupiter.api.Assertions.assertEquals</span><span class="p">;</span>
+<span class="kn">import static</span><span class="w"> </span><span class="nn">pe.clinexa.AgendaService.Turno.DIA</span><span class="p">;</span>
+<span class="kn">import static</span><span class="w"> </span><span class="nn">pe.clinexa.AgendaService.Turno.TARDE</span><span class="p">;</span>
+<span class="kn">import static</span><span class="w"> </span><span class="nn">pe.clinexa.ReglaHorario.Estado.EN_RESERVA</span><span class="p">;</span>
+
+<span class="kd">class</span> <span class="nc">ConteoAgendaTest</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">AgendaService</span><span class="w"> </span><span class="n">agenda</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">AgendaService</span><span class="p">();</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">LocalDate</span><span class="w"> </span><span class="n">fecha</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LocalDate</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="mi">2026</span><span class="p">,</span><span class="w"> </span><span class="mi">12</span><span class="p">,</span><span class="w"> </span><span class="mi">22</span><span class="p">);</span>
+
+<span class="w">    </span><span class="nd">@Test</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">cuentaDosCitasConfirmadasAunqueHayUnaRetencion</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// Las 11:00 siguen en espera. Solo se suman las 08:00 y las 08:30.</span>
+<span class="w">        </span><span class="n">assertEquals</span><span class="p">(</span><span class="n">EN_RESERVA</span><span class="p">,</span><span class="w"> </span><span class="n">agenda</span><span class="p">.</span><span class="na">horarios</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span><span class="w"> </span><span class="n">fecha</span><span class="p">,</span><span class="w"> </span><span class="n">DIA</span><span class="p">).</span><span class="na">get</span><span class="p">(</span><span class="mi">6</span><span class="p">).</span><span class="na">estado</span><span class="p">());</span>
+<span class="w">        </span><span class="n">assertEquals</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="n">agenda</span><span class="p">.</span><span class="na">contarReservados</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span><span class="w"> </span><span class="n">fecha</span><span class="p">,</span><span class="w"> </span><span class="n">DIA</span><span class="p">));</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="nd">@Test</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">quedanTresCuposLibresDeDia</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">assertEquals</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="n">agenda</span><span class="p">.</span><span class="na">contarDisponibles</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span><span class="w"> </span><span class="n">fecha</span><span class="p">,</span><span class="w"> </span><span class="n">DIA</span><span class="p">));</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="nd">@Test</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">porLaTardeEstanLibresLosOchoBloques</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">assertEquals</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">agenda</span><span class="p">.</span><span class="na">contarReservados</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span><span class="w"> </span><span class="n">fecha</span><span class="p">,</span><span class="w"> </span><span class="n">TARDE</span><span class="p">));</span>
+<span class="w">        </span><span class="n">assertEquals</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="n">agenda</span><span class="p">.</span><span class="na">contarDisponibles</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span><span class="w"> </span><span class="n">fecha</span><span class="p">,</span><span class="w"> </span><span class="n">TARDE</span><span class="p">));</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="nd">@Test</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">lasCitasDeLaDoctoraNoAfectanAOtroMedico</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">assertEquals</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">agenda</span><span class="p">.</span><span class="na">contarReservados</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="n">fecha</span><span class="p">,</span><span class="w"> </span><span class="n">DIA</span><span class="p">));</span>
+<span class="w">        </span><span class="n">assertEquals</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="n">agenda</span><span class="p">.</span><span class="na">contarDisponibles</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="n">fecha</span><span class="p">,</span><span class="w"> </span><span class="n">DIA</span><span class="p">));</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="nd">@Test</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">lasCitasDelEjemploNoPasanAlDiaSiguiente</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">assertEquals</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">agenda</span><span class="p">.</span><span class="na">contarReservados</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span><span class="w"> </span><span class="n">fecha</span><span class="p">.</span><span class="na">plusDays</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="n">DIA</span><span class="p">));</span>
+<span class="w">        </span><span class="n">assertEquals</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="n">agenda</span><span class="p">.</span><span class="na">contarDisponibles</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span><span class="w"> </span><span class="n">fecha</span><span class="p">.</span><span class="na">plusDays</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="n">DIA</span><span class="p">));</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="nd">@Test</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">dosConsultasSeguidasDevuelvenElMismoTotal</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">assertEquals</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="n">agenda</span><span class="p">.</span><span class="na">contarReservados</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span><span class="w"> </span><span class="n">fecha</span><span class="p">,</span><span class="w"> </span><span class="n">DIA</span><span class="p">));</span>
+<span class="w">        </span><span class="n">assertEquals</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="n">agenda</span><span class="p">.</span><span class="na">contarReservados</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span><span class="w"> </span><span class="n">fecha</span><span class="p">,</span><span class="w"> </span><span class="n">DIA</span><span class="p">));</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></article><article class="source" id="src7" hidden><h3>Comprueba el controlador</h3><p>Estas pruebas llaman a los métodos Java directamente. assertThrows captura la excepción del médico inexistente para comprobar el código 404. Postman hace la prueba mediante HTTP.</p><div class="filepath">src/test/java/pe/clinexa/AgendaControllerTest.java</div><pre tabindex="0"><code><span class="kn">package</span><span class="w"> </span><span class="nn">pe.clinexa</span><span class="p">;</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.time.LocalDate</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">org.junit.jupiter.api.Test</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">org.springframework.http.HttpStatus</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">org.springframework.web.server.ResponseStatusException</span><span class="p">;</span>
+<span class="kn">import static</span><span class="w"> </span><span class="nn">org.junit.jupiter.api.Assertions.assertEquals</span><span class="p">;</span>
+<span class="kn">import static</span><span class="w"> </span><span class="nn">org.junit.jupiter.api.Assertions.assertThrows</span><span class="p">;</span>
+<span class="kn">import static</span><span class="w"> </span><span class="nn">pe.clinexa.AgendaService.Turno.DIA</span><span class="p">;</span>
+
+<span class="c1">// Se llama directamente al controlador. Postman prueba las rutas HTTP del servidor.</span>
+<span class="kd">class</span> <span class="nc">AgendaControllerTest</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">AgendaController</span><span class="w"> </span><span class="n">controller</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">AgendaController</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">AgendaService</span><span class="p">());</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">LocalDate</span><span class="w"> </span><span class="n">fecha</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LocalDate</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="mi">2026</span><span class="p">,</span><span class="w"> </span><span class="mi">12</span><span class="p">,</span><span class="w"> </span><span class="mi">22</span><span class="p">);</span>
+
+<span class="w">    </span><span class="nd">@Test</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">elControladorConservaLosDosTotales</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">assertEquals</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="n">controller</span><span class="p">.</span><span class="na">totalReservados</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span><span class="w"> </span><span class="n">fecha</span><span class="p">,</span><span class="w"> </span><span class="n">DIA</span><span class="p">));</span>
+<span class="w">        </span><span class="n">assertEquals</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="n">controller</span><span class="p">.</span><span class="na">totalDisponibles</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span><span class="w"> </span><span class="n">fecha</span><span class="p">,</span><span class="w"> </span><span class="n">DIA</span><span class="p">));</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="nd">@Test</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">elMedicoInexistenteProduce404</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">ResponseStatusException</span><span class="w"> </span><span class="n">error</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">assertThrows</span><span class="p">(</span><span class="n">ResponseStatusException</span><span class="p">.</span><span class="na">class</span><span class="p">,</span>
+<span class="w">                </span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">controller</span><span class="p">.</span><span class="na">totalReservados</span><span class="p">(</span><span class="mi">99</span><span class="p">,</span><span class="w"> </span><span class="n">fecha</span><span class="p">,</span><span class="w"> </span><span class="n">DIA</span><span class="p">));</span>
+<span class="w">        </span><span class="n">assertEquals</span><span class="p">(</span><span class="n">HttpStatus</span><span class="p">.</span><span class="na">NOT_FOUND</span><span class="p">,</span><span class="w"> </span><span class="n">error</span><span class="p">.</span><span class="na">getStatusCode</span><span class="p">());</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></article><article class="source" id="src8" hidden><h3>Comprueba los estados</h3><p>Con tres booleanos se reproducen casos como una cita confirmada, una retención activa o una pausa.</p><div class="filepath">src/test/java/pe/clinexa/ReglaHorarioTest.java</div><pre tabindex="0"><code><span class="kn">package</span><span class="w"> </span><span class="nn">pe.clinexa</span><span class="p">;</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">org.junit.jupiter.api.Test</span><span class="p">;</span>
+<span class="kn">import static</span><span class="w"> </span><span class="nn">org.junit.jupiter.api.Assertions.assertEquals</span><span class="p">;</span>
+<span class="kn">import static</span><span class="w"> </span><span class="nn">pe.clinexa.ReglaHorario.Estado.*</span><span class="p">;</span>
+<span class="kn">import static</span><span class="w"> </span><span class="nn">pe.clinexa.ReglaHorario.decidir</span><span class="p">;</span>
+
+<span class="kd">class</span> <span class="nc">ReglaHorarioTest</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nd">@Test</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">unaCitaActivaOcupaLaHora</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">assertEquals</span><span class="p">(</span><span class="n">RESERVADO</span><span class="p">,</span><span class="w"> </span><span class="n">decidir</span><span class="p">(</span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="kc">false</span><span class="p">));</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="nd">@Test</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">mientrasPagaSeRetieneElCupo</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">assertEquals</span><span class="p">(</span><span class="n">EN_RESERVA</span><span class="p">,</span><span class="w"> </span><span class="n">decidir</span><span class="p">(</span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">));</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="nd">@Test</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">sinCitaNiRetencionSePuedeReservar</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">assertEquals</span><span class="p">(</span><span class="n">DISPONIBLE</span><span class="p">,</span><span class="w"> </span><span class="n">decidir</span><span class="p">(</span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w"> </span><span class="kc">false</span><span class="p">));</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="nd">@Test</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">unaPausaNoCuentaComoReserva</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">assertEquals</span><span class="p">(</span><span class="n">SIN_ATENCION</span><span class="p">,</span><span class="w"> </span><span class="n">decidir</span><span class="p">(</span><span class="kc">false</span><span class="p">,</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w"> </span><span class="kc">false</span><span class="p">));</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="nd">@Test</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">laCitaPrevaleceSobreLaRetencion</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">assertEquals</span><span class="p">(</span><span class="n">RESERVADO</span><span class="p">,</span><span class="w"> </span><span class="n">decidir</span><span class="p">(</span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">));</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></article><article class="source" id="src9" hidden><h3>Comprueba el catálogo</h3><p>Verifica cuántas especialidades hay y qué horas delimitan los turnos. Las horas ocupadas siguen formando parte de la agenda.</p><div class="filepath">src/test/java/pe/clinexa/AgendaServiceTest.java</div><pre tabindex="0"><code><span class="kn">package</span><span class="w"> </span><span class="nn">pe.clinexa</span><span class="p">;</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.time.LocalDate</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">org.junit.jupiter.api.Test</span><span class="p">;</span>
+<span class="kn">import static</span><span class="w"> </span><span class="nn">org.junit.jupiter.api.Assertions.*</span><span class="p">;</span>
+<span class="kn">import static</span><span class="w"> </span><span class="nn">pe.clinexa.AgendaService.Turno.*</span><span class="p">;</span>
+
+<span class="kd">class</span> <span class="nc">AgendaServiceTest</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">AgendaService</span><span class="w"> </span><span class="n">agenda</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">AgendaService</span><span class="p">();</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">LocalDate</span><span class="w"> </span><span class="n">fecha</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LocalDate</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="mi">2026</span><span class="p">,</span><span class="w"> </span><span class="mi">12</span><span class="p">,</span><span class="w"> </span><span class="mi">22</span><span class="p">);</span>
+
+<span class="w">    </span><span class="nd">@Test</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">haySeisEspecialidadesConDosMedicosCadaUna</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">assertEquals</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span><span class="w"> </span><span class="n">agenda</span><span class="p">.</span><span class="na">especialidades</span><span class="p">().</span><span class="na">size</span><span class="p">());</span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">var</span><span class="w"> </span><span class="n">e</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">agenda</span><span class="p">.</span><span class="na">especialidades</span><span class="p">())</span><span class="w"> </span><span class="n">assertEquals</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="n">agenda</span><span class="p">.</span><span class="na">medicosDe</span><span class="p">(</span><span class="n">e</span><span class="p">.</span><span class="na">id</span><span class="p">()).</span><span class="na">size</span><span class="p">());</span>
+<span class="w">        </span><span class="n">assertTrue</span><span class="p">(</span><span class="n">agenda</span><span class="p">.</span><span class="na">existeMedico</span><span class="p">(</span><span class="mi">9</span><span class="p">));</span>
+<span class="w">        </span><span class="n">assertFalse</span><span class="p">(</span><span class="n">agenda</span><span class="p">.</span><span class="na">existeMedico</span><span class="p">(</span><span class="mi">99</span><span class="p">));</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="nd">@Test</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">siempreSeVenLasOchoHorasDeCadaTurno</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">var</span><span class="w"> </span><span class="n">dia</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">agenda</span><span class="p">.</span><span class="na">horarios</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span><span class="w"> </span><span class="n">fecha</span><span class="p">,</span><span class="w"> </span><span class="n">DIA</span><span class="p">);</span>
+<span class="w">        </span><span class="kd">var</span><span class="w"> </span><span class="n">tarde</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">agenda</span><span class="p">.</span><span class="na">horarios</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span><span class="w"> </span><span class="n">fecha</span><span class="p">,</span><span class="w"> </span><span class="n">TARDE</span><span class="p">);</span>
+<span class="w">        </span><span class="n">assertEquals</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="n">dia</span><span class="p">.</span><span class="na">size</span><span class="p">());</span>
+<span class="w">        </span><span class="n">assertEquals</span><span class="p">(</span><span class="s">"08:00"</span><span class="p">,</span><span class="w"> </span><span class="n">dia</span><span class="p">.</span><span class="na">getFirst</span><span class="p">().</span><span class="na">hora</span><span class="p">());</span>
+<span class="w">        </span><span class="n">assertEquals</span><span class="p">(</span><span class="s">"11:30"</span><span class="p">,</span><span class="w"> </span><span class="n">dia</span><span class="p">.</span><span class="na">getLast</span><span class="p">().</span><span class="na">hora</span><span class="p">());</span>
+<span class="w">        </span><span class="n">assertEquals</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="n">tarde</span><span class="p">.</span><span class="na">size</span><span class="p">());</span>
+<span class="w">        </span><span class="n">assertEquals</span><span class="p">(</span><span class="s">"14:00"</span><span class="p">,</span><span class="w"> </span><span class="n">tarde</span><span class="p">.</span><span class="na">getFirst</span><span class="p">().</span><span class="na">hora</span><span class="p">());</span>
+<span class="w">        </span><span class="n">assertEquals</span><span class="p">(</span><span class="s">"17:30"</span><span class="p">,</span><span class="w"> </span><span class="n">tarde</span><span class="p">.</span><span class="na">getLast</span><span class="p">().</span><span class="na">hora</span><span class="p">());</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></article><article class="source" id="src10" hidden><h3>Repasa el cruce de citas</h3><p>Este programa de consola se puede ejecutar sin Spring. Comprueba si una solicitud se cruza con otra cita del médico o del paciente.</p><div class="filepath">Clinexa01.java</div><pre tabindex="0"><code><span class="kn">import</span><span class="w"> </span><span class="nn">java.time.LocalDate</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.time.LocalTime</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.util.List</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.util.Scanner</span><span class="p">;</span>
+
+<span class="cm">/**</span>
+<span class="cm"> * Clinexa | Proyecto Integrador | Práctica 01 (JDK 21)</span>
+<span class="cm"> *</span>
+<span class="cm"> * java Clinexa01.java reto     Preguntas en consola. Responde S o N.</span>
+<span class="cm"> * java Clinexa01.java          Seis pruebas con su solución.</span>
+<span class="cm"> *</span>
+<span class="cm"> * Ejemplo independiente de la web. Todas las personas son ficticias.</span>
+<span class="cm"> * Solo resuelve el cruce de dos citas. Asume bloques válidos de 30 minutos.</span>
+<span class="cm"> * El ejemplo usa nombres cortos únicos. Una API real compararía identificadores.</span>
+<span class="cm"> */</span>
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">Clinexa01</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// Un record agrupa los datos que necesitamos para tomar la decisión.</span>
+<span class="w">    </span><span class="kd">record</span> <span class="nc">Cita</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">paciente</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">medico</span><span class="p">,</span><span class="w"> </span><span class="n">LocalDate</span><span class="w"> </span><span class="n">fecha</span><span class="p">,</span><span class="w"> </span><span class="n">LocalTime</span><span class="w"> </span><span class="n">hora</span><span class="p">,</span><span class="w"> </span><span class="kt">boolean</span><span class="w"> </span><span class="n">cancelada</span><span class="p">)</span><span class="w"> </span><span class="p">{}</span>
+
+<span class="w">    </span><span class="c1">// 1. Lee la regla y predice lo que ocurrirá antes de lanzar las pruebas.</span>
+<span class="w">    </span><span class="kd">static</span><span class="w"> </span><span class="kt">boolean</span><span class="w"> </span><span class="nf">hayCruce</span><span class="p">(</span><span class="n">Cita</span><span class="w"> </span><span class="n">existente</span><span class="p">,</span><span class="w"> </span><span class="n">Cita</span><span class="w"> </span><span class="n">solicitud</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">existente</span><span class="p">.</span><span class="na">cancelada</span><span class="p">()</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">solicitud</span><span class="p">.</span><span class="na">cancelada</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="kc">false</span><span class="p">;</span><span class="w"> </span><span class="c1">// Una cita cancelada ya no bloquea el turno.</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="kt">boolean</span><span class="w"> </span><span class="n">mismoDia</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">existente</span><span class="p">.</span><span class="na">fecha</span><span class="p">().</span><span class="na">equals</span><span class="p">(</span><span class="n">solicitud</span><span class="p">.</span><span class="na">fecha</span><span class="p">());</span>
+<span class="w">        </span><span class="kt">boolean</span><span class="w"> </span><span class="n">mismaHora</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">existente</span><span class="p">.</span><span class="na">hora</span><span class="p">().</span><span class="na">equals</span><span class="p">(</span><span class="n">solicitud</span><span class="p">.</span><span class="na">hora</span><span class="p">());</span>
+<span class="w">        </span><span class="kt">boolean</span><span class="w"> </span><span class="n">mismoMedico</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">existente</span><span class="p">.</span><span class="na">medico</span><span class="p">().</span><span class="na">equals</span><span class="p">(</span><span class="n">solicitud</span><span class="p">.</span><span class="na">medico</span><span class="p">());</span>
+<span class="w">        </span><span class="kt">boolean</span><span class="w"> </span><span class="n">mismoPaciente</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">existente</span><span class="p">.</span><span class="na">paciente</span><span class="p">().</span><span class="na">equals</span><span class="p">(</span><span class="n">solicitud</span><span class="p">.</span><span class="na">paciente</span><span class="p">());</span>
+
+<span class="w">        </span><span class="c1">// &amp;&amp; significa "y". || significa "o" (también admite ambos).</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">mismoDia</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">mismaHora</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="p">(</span><span class="n">mismoMedico</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">mismoPaciente</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">// 2. En una agenda basta con encontrar un cruce para rechazar una solicitud.</span>
+<span class="w">    </span><span class="kd">static</span><span class="w"> </span><span class="kt">boolean</span><span class="w"> </span><span class="nf">sePuedeReservar</span><span class="p">(</span><span class="n">List</span><span class="o">&lt;</span><span class="n">Cita</span><span class="o">&gt;</span><span class="w"> </span><span class="n">agenda</span><span class="p">,</span><span class="w"> </span><span class="n">Cita</span><span class="w"> </span><span class="n">solicitud</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">solicitud</span><span class="p">.</span><span class="na">cancelada</span><span class="p">())</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="kc">false</span><span class="p">;</span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">Cita</span><span class="w"> </span><span class="n">existente</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">agenda</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">hayCruce</span><span class="p">(</span><span class="n">existente</span><span class="p">,</span><span class="w"> </span><span class="n">solicitud</span><span class="p">))</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="kc">false</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="kc">true</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">// 3. Cada prueba tiene un resultado esperado que fijamos antes de ejecutar la regla.</span>
+<span class="w">    </span><span class="kd">record</span> <span class="nc">Caso</span><span class="p">(</span><span class="n">Cita</span><span class="w"> </span><span class="n">existente</span><span class="p">,</span><span class="w"> </span><span class="n">Cita</span><span class="w"> </span><span class="n">solicitud</span><span class="p">,</span><span class="w"> </span><span class="kt">boolean</span><span class="w"> </span><span class="n">admite</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">motivo</span><span class="p">)</span><span class="w"> </span><span class="p">{}</span>
+
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">boolean</span><span class="w"> </span><span class="n">reto</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">args</span><span class="p">.</span><span class="na">length</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="s">"reto"</span><span class="p">.</span><span class="na">equalsIgnoreCase</span><span class="p">(</span><span class="n">args</span><span class="o">[</span><span class="mi">0</span><span class="o">]</span><span class="p">);</span>
+<span class="w">        </span><span class="n">Scanner</span><span class="w"> </span><span class="n">teclado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Scanner</span><span class="p">(</span><span class="n">System</span><span class="p">.</span><span class="na">in</span><span class="p">);</span>
+<span class="w">        </span><span class="n">LocalDate</span><span class="w"> </span><span class="n">lunes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LocalDate</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="mi">2026</span><span class="p">,</span><span class="w"> </span><span class="mi">12</span><span class="p">,</span><span class="w"> </span><span class="mi">21</span><span class="p">);</span><span class="w"> </span><span class="c1">// Fecha fija para repetir el ejemplo.</span>
+<span class="w">        </span><span class="n">LocalTime</span><span class="w"> </span><span class="n">nueve</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LocalTime</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+<span class="w">        </span><span class="n">Cita</span><span class="w"> </span><span class="n">ana</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Cita</span><span class="p">(</span><span class="s">"Ana Torres"</span><span class="p">,</span><span class="w"> </span><span class="s">"Ríos"</span><span class="p">,</span><span class="w"> </span><span class="n">lunes</span><span class="p">,</span><span class="w"> </span><span class="n">nueve</span><span class="p">,</span><span class="w"> </span><span class="kc">false</span><span class="p">);</span>
+<span class="w">        </span><span class="n">Cita</span><span class="w"> </span><span class="n">anulada</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Cita</span><span class="p">(</span><span class="s">"Ana Torres"</span><span class="p">,</span><span class="w"> </span><span class="s">"Ríos"</span><span class="p">,</span><span class="w"> </span><span class="n">lunes</span><span class="p">,</span><span class="w"> </span><span class="n">nueve</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">);</span>
+<span class="w">        </span><span class="n">Cita</span><span class="w"> </span><span class="n">luis</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Cita</span><span class="p">(</span><span class="s">"Luis Paredes"</span><span class="p">,</span><span class="w"> </span><span class="s">"Ríos"</span><span class="p">,</span><span class="w"> </span><span class="n">lunes</span><span class="p">,</span><span class="w"> </span><span class="n">nueve</span><span class="p">,</span><span class="w"> </span><span class="kc">false</span><span class="p">);</span>
+
+<span class="w">        </span><span class="n">List</span><span class="o">&lt;</span><span class="n">Caso</span><span class="o">&gt;</span><span class="w"> </span><span class="n">casos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">List</span><span class="p">.</span><span class="na">of</span><span class="p">(</span>
+<span class="w">            </span><span class="k">new</span><span class="w"> </span><span class="n">Caso</span><span class="p">(</span><span class="n">ana</span><span class="p">,</span><span class="w"> </span><span class="n">luis</span><span class="p">,</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w"> </span><span class="s">"La doctora ya tiene una reserva a las 09:00."</span><span class="p">),</span>
+<span class="w">            </span><span class="k">new</span><span class="w"> </span><span class="n">Caso</span><span class="p">(</span><span class="n">ana</span><span class="p">,</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Cita</span><span class="p">(</span><span class="s">"Luis Paredes"</span><span class="p">,</span><span class="w"> </span><span class="s">"Ríos"</span><span class="p">,</span><span class="w"> </span><span class="n">lunes</span><span class="p">,</span><span class="w"> </span><span class="n">nueve</span><span class="p">.</span><span class="na">plusMinutes</span><span class="p">(</span><span class="mi">30</span><span class="p">),</span><span class="w"> </span><span class="kc">false</span><span class="p">),</span>
+<span class="w">                    </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="s">"La cita anterior termina a las 09:30. Se puede usar el turno siguiente."</span><span class="p">),</span>
+<span class="w">            </span><span class="k">new</span><span class="w"> </span><span class="n">Caso</span><span class="p">(</span><span class="n">ana</span><span class="p">,</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Cita</span><span class="p">(</span><span class="s">"Ana Torres"</span><span class="p">,</span><span class="w"> </span><span class="s">"Vega"</span><span class="p">,</span><span class="w"> </span><span class="n">lunes</span><span class="p">,</span><span class="w"> </span><span class="n">nueve</span><span class="p">,</span><span class="w"> </span><span class="kc">false</span><span class="p">),</span>
+<span class="w">                    </span><span class="kc">false</span><span class="p">,</span><span class="w"> </span><span class="s">"Ana no puede asistir a dos citas al mismo tiempo."</span><span class="p">),</span>
+<span class="w">            </span><span class="k">new</span><span class="w"> </span><span class="n">Caso</span><span class="p">(</span><span class="n">ana</span><span class="p">,</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Cita</span><span class="p">(</span><span class="s">"Luis Paredes"</span><span class="p">,</span><span class="w"> </span><span class="s">"Vega"</span><span class="p">,</span><span class="w"> </span><span class="n">lunes</span><span class="p">,</span><span class="w"> </span><span class="n">nueve</span><span class="p">,</span><span class="w"> </span><span class="kc">false</span><span class="p">),</span>
+<span class="w">                    </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="s">"Cambian el médico y el paciente. No hay cruce."</span><span class="p">),</span>
+<span class="w">            </span><span class="k">new</span><span class="w"> </span><span class="n">Caso</span><span class="p">(</span><span class="n">ana</span><span class="p">,</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Cita</span><span class="p">(</span><span class="s">"Ana Torres"</span><span class="p">,</span><span class="w"> </span><span class="s">"Ríos"</span><span class="p">,</span><span class="w"> </span><span class="n">lunes</span><span class="p">.</span><span class="na">plusDays</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="n">nueve</span><span class="p">,</span><span class="w"> </span><span class="kc">false</span><span class="p">),</span>
+<span class="w">                    </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="s">"La fecha es diferente."</span><span class="p">),</span>
+<span class="w">            </span><span class="k">new</span><span class="w"> </span><span class="n">Caso</span><span class="p">(</span><span class="n">anulada</span><span class="p">,</span><span class="w"> </span><span class="n">luis</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="s">"La cancelación dejó el turno libre."</span><span class="p">)</span>
+<span class="w">        </span><span class="p">);</span>
+
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">aciertos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"CLINEXA | Cada caso parte de una sola cita previa e independiente."</span><span class="p">);</span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">casos</span><span class="p">.</span><span class="na">size</span><span class="p">();</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">Caso</span><span class="w"> </span><span class="n">caso</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">casos</span><span class="p">.</span><span class="na">get</span><span class="p">(</span><span class="n">i</span><span class="p">);</span>
+<span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"\nCASO "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">));</span>
+<span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"En agenda   "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">mostrar</span><span class="p">(</span><span class="n">caso</span><span class="p">.</span><span class="na">existente</span><span class="p">()));</span>
+<span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Solicitud   "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">mostrar</span><span class="p">(</span><span class="n">caso</span><span class="p">.</span><span class="na">solicitud</span><span class="p">()));</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">reto</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">print</span><span class="p">(</span><span class="s">"¿Se puede reservar? [S/N] "</span><span class="p">);</span>
+<span class="w">                </span><span class="n">String</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">""</span><span class="p">;</span>
+<span class="w">                </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">r</span><span class="p">.</span><span class="na">equalsIgnoreCase</span><span class="p">(</span><span class="s">"s"</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">!</span><span class="n">r</span><span class="p">.</span><span class="na">equalsIgnoreCase</span><span class="p">(</span><span class="s">"n"</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">teclado</span><span class="p">.</span><span class="na">hasNextLine</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Fin del ejercicio. Para ver las soluciones, usa java Clinexa01.java"</span><span class="p">);</span>
+<span class="w">                        </span><span class="k">return</span><span class="p">;</span>
+<span class="w">                    </span><span class="p">}</span>
+<span class="w">                    </span><span class="n">r</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">teclado</span><span class="p">.</span><span class="na">nextLine</span><span class="p">().</span><span class="na">trim</span><span class="p">();</span>
+<span class="w">                    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">r</span><span class="p">.</span><span class="na">equalsIgnoreCase</span><span class="p">(</span><span class="s">"s"</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">!</span><span class="n">r</span><span class="p">.</span><span class="na">equalsIgnoreCase</span><span class="p">(</span><span class="s">"n"</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">print</span><span class="p">(</span><span class="s">"Escribe S o N y pulsa Enter. "</span><span class="p">);</span>
+<span class="w">                    </span><span class="p">}</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">r</span><span class="p">.</span><span class="na">equalsIgnoreCase</span><span class="p">(</span><span class="s">"s"</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">caso</span><span class="p">.</span><span class="na">admite</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="n">aciertos</span><span class="o">++</span><span class="p">;</span>
+<span class="w">                    </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">print</span><span class="p">(</span><span class="s">"Correcto. "</span><span class="p">);</span>
+<span class="w">                </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">print</span><span class="p">(</span><span class="s">"Revisa tu respuesta. "</span><span class="p">);</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">            </span><span class="kt">boolean</span><span class="w"> </span><span class="n">resultado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sePuedeReservar</span><span class="p">(</span><span class="n">List</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="n">caso</span><span class="p">.</span><span class="na">existente</span><span class="p">()),</span><span class="w"> </span><span class="n">caso</span><span class="p">.</span><span class="na">solicitud</span><span class="p">());</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">resultado</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">caso</span><span class="p">.</span><span class="na">admite</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="k">throw</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">AssertionError</span><span class="p">(</span><span class="s">"Falló el caso "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">". "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">caso</span><span class="p">.</span><span class="na">motivo</span><span class="p">());</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">((</span><span class="n">resultado</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s">"ACEPTAR. "</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s">"RECHAZAR. "</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">caso</span><span class="p">.</span><span class="na">motivo</span><span class="p">());</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">reto</span><span class="p">)</span><span class="w"> </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"\nAciertos  "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">aciertos</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">" de "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">casos</span><span class="p">.</span><span class="na">size</span><span class="p">());</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Pruebas superadas  "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">casos</span><span class="p">.</span><span class="na">size</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">" de "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">casos</span><span class="p">.</span><span class="na">size</span><span class="p">());</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="nf">mostrar</span><span class="p">(</span><span class="n">Cita</span><span class="w"> </span><span class="n">c</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">c</span><span class="p">.</span><span class="na">paciente</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">" | Dra. "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">c</span><span class="p">.</span><span class="na">medico</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">" | "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">c</span><span class="p">.</span><span class="na">fecha</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">" "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">c</span><span class="p">.</span><span class="na">hora</span><span class="p">()</span>
+<span class="w">                </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">c</span><span class="p">.</span><span class="na">cancelada</span><span class="p">()</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s">" | CANCELADA"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s">""</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></article></div>
+  
+ </div>
+ <div class="outro"><p>Si haces cambios en IntelliJ, la guía conservará la versión original del ejemplo.</p><a href="#pruebas" class="action primary">Ejecutar y probar →</a></div>
+</section>
+<section id="pruebas" class="view read" hidden>
+ <div class="eyebrow">Windows · IntelliJ IDEA · Postman</div>
+ <h1>Ejecuta la solución en tu PC</h1>
+ <p class="lead">El proyecto incluye las clases completas, el Maven Wrapper y las pruebas. Para esta sesión basta con Java 21. La primera ejecución puede necesitar Internet para descargar dependencias.</p>
+ <div class="block">
+  <h2><span class="index">01</span>Abre el proyecto</h2>
+  <ol>
+   <li>Extrae el ZIP en una carpeta nueva para conservar tu trabajo anterior.</li>
+   <li>En IntelliJ IDEA usa <strong>File → Open</strong> y selecciona la carpeta que contiene <code>pom.xml</code> y <code>src</code>. Elige JDK 21 y carga Maven.</li>
+   <li>Ejecuta <strong>ClinexaApplication</strong> con el botón verde. Si prefieres PowerShell, usa estos comandos en la carpeta que contiene <code>mvnw.cmd</code>.</li>
+  </ol>
+  <pre tabindex="0"><code>java -version
+.\mvnw.cmd test
+.\mvnw.cmd spring-boot:run</code></pre>
+  <p>Solo necesitas iniciar el servidor una vez. Cuando aparezca <code>Started ClinexaApplication</code>, puedes abrir los enlaces locales de abajo. Para detener la aplicación, usa Ctrl+C en PowerShell o el botón rojo de IntelliJ.</p>
+ </div>
+ <div class="block">
+  <h2><span class="index">02</span>Comprueba las respuestas en el navegador</h2>
+  <p>Estos enlaces llaman al servidor de tu computadora en el puerto 8088. La tabla muestra qué esperar con la versión incluida en el ZIP.</p>
+  <table>
+   <thead><tr><th>Consulta local</th><th>HTTP</th><th>Resultado esperado</th></tr></thead>
+   <tbody>
+    <tr><td><a rel="noopener" target="_blank" href="http://127.0.0.1:8088/api/especialidades">Especialidades</a></td><td>200</td><td>6 especialidades</td></tr>
+    <tr><td><a rel="noopener" target="_blank" href="http://127.0.0.1:8088/api/especialidades/5/medicos">Ginecología</a></td><td>200</td><td>2 médicos</td></tr>
+    <tr><td><a rel="noopener" target="_blank" href="http://127.0.0.1:8088/api/medicos/9/horarios?fecha=2026-12-22&amp;turno=DIA">Agenda de la Dra. Peña</a></td><td>200</td><td>8 bloques visibles</td></tr>
+    <tr><td><a rel="noopener" target="_blank" href="http://127.0.0.1:8088/api/medicos/9/horarios/total-reservados?fecha=2026-12-22&amp;turno=DIA">Reservados · Día</a></td><td>200</td><td>2</td></tr>
+    <tr><td><a rel="noopener" target="_blank" href="http://127.0.0.1:8088/api/medicos/9/horarios/total-reservados?fecha=2026-12-22&amp;turno=TARDE">Reservados · Tarde</a></td><td>200</td><td>0</td></tr>
+    <tr><td><a rel="noopener" target="_blank" href="http://127.0.0.1:8088/api/medicos/9/horarios/total-disponibles?fecha=2026-12-22&amp;turno=DIA">Disponibles · Día</a></td><td>200</td><td>3</td></tr>
+    <tr><td><a rel="noopener" target="_blank" href="http://127.0.0.1:8088/api/medicos/9/horarios/total-disponibles?fecha=2026-12-22&amp;turno=TARDE">Disponibles · Tarde</a></td><td>200</td><td>8</td></tr>
+    <tr><td><a rel="noopener" target="_blank" href="http://127.0.0.1:8088/api/medicos/99/horarios/total-reservados?fecha=2026-12-22&amp;turno=DIA">Médico 99</a></td><td>404</td><td>Médico inexistente</td></tr>
+    <tr><td><a rel="noopener" target="_blank" href="http://127.0.0.1:8088/api/medicos/9/horarios/total-reservados?turno=DIA">Falta la fecha</a></td><td>400</td><td>Solicitud inválida</td></tr>
+   </tbody>
+  </table>
+  <p>El 22 de diciembre de 2026 es la fecha fija del ejemplo. Si usas otra fecha válida, verás cero citas confirmadas en esta versión.</p>
+ </div>
+ <div class="block">
+  <h2><span class="index">03</span>Observa el programa desde IntelliJ</h2>
+  <ol>
+   <li>Detén el servidor. Abre <code>AgendaService.java</code> y pulsa el margen izquierdo de la línea <code>if (horario.estado() == buscado)</code>. Aparecerá un punto rojo.</li>
+   <li>Inicia <code>ClinexaApplication</code> con <strong>Debug</strong>. Abre la consulta de reservados del turno de día.</li>
+   <li>En la primera pausa observa que <code>horario</code> corresponde a las 08:00 y <code>total</code> vale 0. Usa F8 para avanzar por las líneas y observar el primer incremento.</li>
+   <li>Con F9 llegas a la siguiente pausa. A las 11:00 verás <code>EN_RESERVA</code> y el contador seguirá en 2.</li>
+   <li>Quita el punto rojo y pulsa F9. El navegador recibirá el resultado cuando el método termine.</li>
+  </ol>
+ </div>
+ <div class="block">
+  <h2><span class="index">04</span>Repite las pruebas automatizadas</h2>
+  <p><strong>JUnit</strong> ejecuta 15 pruebas de Java con <code>.\mvnw.cmd test</code>. Revisan las reglas, los bloques y los métodos de las clases.</p>
+  <p><strong>Postman</strong> comprueba el servicio HTTP en ejecución. En la aplicación de escritorio haz clic en Import, elige <code>Clinexa_Sesion03.postman_collection.json</code> y ejecuta la colección. Sus 18 solicitudes incluyen 34 comprobaciones. Los casos de error esperan expresamente un 404 o un 400.</p>
+  <details><summary>Si la dirección local no responde</summary><p>Revisa que aparezca <code>Started ClinexaApplication</code>, que el servidor siga activo y que hayas usado el puerto 8088. Si hay otra versión en ese puerto, detén la anterior. Si cambias el puerto, modifica también la variable <code>baseUrl</code> de la colección.</p></details>
+  <details><summary>Qué queda fuera de esta sesión</summary><p>Los datos se crean en memoria. Este backend local de aprendizaje consulta horarios y calcula totales. La conexión con el prototipo web, MySQL, los usuarios y los pagos se estudiarán por separado.</p></details>
+ </div>
+ <div class="outro"><a class="action" href="#contador">← Volver al contador</a></div>
+</section>
+</main>
+<footer>Clinexa · Proyecto Integrador · Datos ficticios de práctica</footer>
+<script>
+"use strict";
+const sample = {
+  "DIA": {
+    "horarios": [
+      {
+        "hora": "08:00",
+        "estado": "RESERVADO"
+      },
+      {
+        "hora": "08:30",
+        "estado": "RESERVADO"
+      },
+      {
+        "hora": "09:00",
+        "estado": "DISPONIBLE"
+      },
+      {
+        "hora": "09:30",
+        "estado": "SIN_ATENCION"
+      },
+      {
+        "hora": "10:00",
+        "estado": "SIN_ATENCION"
+      },
+      {
+        "hora": "10:30",
+        "estado": "DISPONIBLE"
+      },
+      {
+        "hora": "11:00",
+        "estado": "EN_RESERVA"
+      },
+      {
+        "hora": "11:30",
+        "estado": "DISPONIBLE"
+      }
+    ],
+    "RESERVADO": 2,
+    "DISPONIBLE": 3
+  },
+  "TARDE": {
+    "horarios": [
+      {
+        "hora": "14:00",
+        "estado": "DISPONIBLE"
+      },
+      {
+        "hora": "14:30",
+        "estado": "DISPONIBLE"
+      },
+      {
+        "hora": "15:00",
+        "estado": "DISPONIBLE"
+      },
+      {
+        "hora": "15:30",
+        "estado": "DISPONIBLE"
+      },
+      {
+        "hora": "16:00",
+        "estado": "DISPONIBLE"
+      },
+      {
+        "hora": "16:30",
+        "estado": "DISPONIBLE"
+      },
+      {
+        "hora": "17:00",
+        "estado": "DISPONIBLE"
+      },
+      {
+        "hora": "17:30",
+        "estado": "DISPONIBLE"
+      }
+    ],
+    "RESERVADO": 0,
+    "DISPONIBLE": 8
+  }
+};
+const one = sel => document.querySelector(sel);
+const all = sel => [...document.querySelectorAll(sel)];
+const label = {RESERVADO:'Reservado',DISPONIBLE:'Disponible',EN_RESERVA:'En reserva',SIN_ATENCION:'Sin atención'};
+let shift='DIA', wanted='RESERVADO', step=0;
+function drawRows(){
+ const set=sample[shift].horarios;
+ const morning=shift==='DIA', booked=wanted==='RESERVADO';
+ one('#contexto').textContent=morning?
+ (booked?'La Dra. Peña tiene dos citas confirmadas y una retención temporal durante el día. Sigue el ciclo para ver por qué las 11:00 quedan fuera del total.':'Hay tres horas libres en este turno. Observa cómo el mismo ciclo cuenta las 09:00, las 10:30 y las 11:30 al buscar DISPONIBLE.'):
+ (booked?'En la tarde los ocho bloques están libres. El programa revisa todas las horas y el contador de citas confirmadas permanece en cero.':'En la tarde los ocho bloques están libres. Observa cómo el contador suma una unidad en cada vuelta hasta llegar a ocho.');
+ let sum=0;
+ one('#agenda').innerHTML=set.map((h,i)=>{
+  sum+=Number(h.estado===wanted);
+  return '<button class="row" data-row="'+i+'" aria-pressed="false" aria-label="'+h.hora+' · '+label[h.estado]+' · acumulado '+sum+'"><span class="time '+(h.estado==='RESERVADO'?'strike':'')+'">'+h.hora+'</span><span class="pill '+h.estado+'">'+label[h.estado]+'</span><span class="num">'+sum+'</span></button>';
+ }).join('');
+ all('.row').forEach((button,i)=>button.onclick=()=>{step=i;drawStep()});
+ all('[data-turno]').forEach(b=>b.setAttribute('aria-pressed',String(shift===b.dataset.turno)));
+ all('[data-state]').forEach(b=>b.setAttribute('aria-pressed',String(wanted===b.dataset.state)));
+ one('#answer').textContent=sample[shift][wanted];
+ one('#route').textContent='/api/medicos/9/horarios/total-'+(wanted==='RESERVADO'?'reservados':'disponibles')+'?fecha=2026-12-22&turno='+shift;
+ drawStep();
+}
+function drawStep(){
+ const set=sample[shift].horarios;
+ const done=step===set.length;
+ const current=set[step];
+ const before=set.slice(0,step).filter(h=>h.estado===wanted).length;
+ const hit=!done&&current.estado===wanted;
+ all('.row').forEach((b,i)=>b.setAttribute('aria-pressed',String(step===i)));
+ all('.ln').forEach((ln,i)=>{
+  ln.classList.toggle('test',!done&&i===3);
+  ln.classList.toggle('inc',hit&&i===4);
+  ln.classList.toggle('last',done&&i===7);
+ });
+ one('#stage').textContent=done?'Recorrido completo':'Vuelta '+(step+1)+' de '+set.length;
+ one('#where').textContent=done?'Fin del ciclo':'Hora '+current.hora;
+ one('#back').disabled=step===0;
+ one('#reset').disabled=step===0;
+ one('#next').textContent=done?'Volver al inicio':step===7?'Ver el retorno':'Siguiente hora →';
+ if(done){
+   one('#expr').textContent='return total;   →   '+before;
+   one('#why').textContent='Terminó el recorrido de los ocho horarios. El servicio devuelve '+before+' al controlador y Spring escribe ese número en la respuesta.';
+   return;
+ }
+ const after=before+Number(hit);
+ one('#expr').textContent=current.estado+' == '+wanted+'  →  '+(hit?'true':'false');
+ let note='';
+ if(current.estado==='EN_RESERVA')note='Hay una retención temporal mientras se confirma la cita.';
+ if(current.estado==='SIN_ATENCION')note='La doctora tiene una pausa en este bloque.';
+ if(current.estado==='DISPONIBLE')note='Esta hora está libre.';
+ if(current.estado==='RESERVADO')note='Esta cita ya está confirmada.';
+ one('#why').textContent=note+(hit?' Se ejecuta total++ y el contador pasa de '+before+' a '+after+'.':' Se omite total++ y el contador se mantiene en '+before+'.');
+}
+all('[data-turno]').forEach(b=>b.onclick=()=>{shift=b.dataset.turno;step=0;drawRows()});
+all('[data-state]').forEach(b=>b.onclick=()=>{wanted=b.dataset.state;drawRows()});
+one('#reset').onclick=()=>{step=0;drawStep()};
+one('#back').onclick=()=>{step=Math.max(0,step-1);drawStep()};
+one('#next').onclick=()=>{step=(step+1)%9;drawStep()};
+function chooseFile(){
+ all('.source').forEach((article,i)=>article.hidden=i!==Number(one('#file').value));
+ one('#copyStatus').textContent='';
+}
+one('#file').onchange=chooseFile;
+one('#copy').onclick=async()=>{
+ const block=one('.source:not([hidden]) code');
+ const status=one('#copyStatus');
+ status.textContent='Copiando…';
+ try{await navigator.clipboard.writeText(block.textContent+'\n');status.textContent='Código copiado.'}
+ catch(err){const r=document.createRange();r.selectNodeContents(block);const selection=window.getSelection();selection.removeAllRanges();selection.addRange(r);status.textContent='El código está seleccionado. Pulsa Ctrl+C para copiarlo.';}
+};
+function switchView(){
+ const key=location.hash.slice(1);
+ const view=all('.view').some(el=>el.id===key)?key:'contador';
+ all('.view').forEach(el=>el.hidden=el.id!==view);
+ all('nav a').forEach(el=>{if(el.hash==='#'+view)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current')});
+ document.title=one('#'+view+' h1').textContent+' · Clinexa';
+ window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',switchView);
+drawRows();chooseFile();switchView();
+</script>
+</body></html>

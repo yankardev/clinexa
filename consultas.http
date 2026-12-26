@@ -1,0 +1,90 @@
+### 01 · Consultar las especialidades
+# Busca el ID de Ginecología. Ese número identifica la especialidad a consultar en la siguiente petición.
+GET http://127.0.0.1:8088/api/especialidades
+Accept: application/json
+
+### 02 · Buscar médicos de Ginecología
+# El 5 de la ruta es la especialidad. El 9 en la respuesta identifica a la Dra. Diana Peña.
+GET http://127.0.0.1:8088/api/especialidades/5/medicos
+Accept: application/json
+
+### 03 · Ver horarios del día
+# Ocho bloques. Las citas de las 08:00 y 08:30 están confirmadas. Las 11:00 tienen una retención temporal.
+GET http://127.0.0.1:8088/api/medicos/9/horarios?fecha=2026-12-22&turno=DIA
+Accept: application/json
+
+### 04 · Cambiar el turno a TARDE
+# Observa qué cambia al conservar el médico y la fecha y cambiar únicamente el turno.
+GET http://127.0.0.1:8088/api/medicos/9/horarios?fecha=2026-12-22&turno=TARDE
+Accept: application/json
+
+### 05 · Médico inexistente (404)
+# El controlador comprueba si el médico existe. El ID 99 queda fuera del catálogo ficticio.
+GET http://127.0.0.1:8088/api/medicos/99/horarios?fecha=2026-12-22&turno=DIA
+Accept: application/json
+
+### 06 · Fecha inválida (400)
+# Spring espera una fecha en formato año-mes-día. Prueba la misma URL con una fecha válida para ver la diferencia.
+GET http://127.0.0.1:8088/api/medicos/9/horarios?fecha=invalida&turno=DIA
+Accept: application/json
+
+### 07 · Contar los cupos de día
+# Debe responder con el número 3 por los cupos de las 09:00, 10:30 y 11:30.
+GET http://127.0.0.1:8088/api/medicos/9/horarios/total-disponibles?fecha=2026-12-22&turno=DIA
+Accept: application/json
+
+### 08 · Contar los cupos de tarde
+# La misma lógica debe funcionar con TARDE. Regresa el número de horas disponibles, sin fijar el total en el código.
+GET http://127.0.0.1:8088/api/medicos/9/horarios/total-disponibles?fecha=2026-12-22&turno=TARDE
+Accept: application/json
+
+### 09 · Mantener la validación del médico
+# Una ruta de conteo también debe comprobar que el médico exista.
+GET http://127.0.0.1:8088/api/medicos/99/horarios/total-disponibles?fecha=2026-12-22&turno=DIA
+Accept: application/json
+
+### 10 · Reservas de día
+# Las 08:00 y 08:30 suman dos. Las 11:00 están en espera.
+GET http://127.0.0.1:8088/api/medicos/9/horarios/total-reservados?fecha=2026-12-22&turno=DIA
+Accept: application/json
+
+### 11 · Reservas de tarde
+# El médico sí existe. El turno tiene cero citas confirmadas.
+GET http://127.0.0.1:8088/api/medicos/9/horarios/total-reservados?fecha=2026-12-22&turno=TARDE
+Accept: application/json
+
+### 12 · Omitir el turno
+# Al faltar el turno, Spring utiliza DIA por la anotación @RequestParam.
+GET http://127.0.0.1:8088/api/medicos/9/horarios/total-reservados?fecha=2026-12-22
+Accept: application/json
+
+### 13 · Cambiar de médico
+# El médico 10 tiene su propia agenda.
+GET http://127.0.0.1:8088/api/medicos/10/horarios/total-reservados?fecha=2026-12-22&turno=DIA
+Accept: application/json
+
+### 14 · Cambiar de fecha
+# Los datos pertenecen al 22 de diciembre de 2026.
+GET http://127.0.0.1:8088/api/medicos/9/horarios/total-reservados?fecha=2026-12-23&turno=DIA
+Accept: application/json
+
+### 15 · Médico inexistente (404)
+# El ID 99 no forma parte del catálogo.
+GET http://127.0.0.1:8088/api/medicos/99/horarios/total-reservados?fecha=2026-12-22&turno=DIA
+Accept: application/json
+
+### 16 · Omitir la fecha (400)
+# El parámetro fecha es obligatorio.
+GET http://127.0.0.1:8088/api/medicos/9/horarios/total-reservados?turno=DIA
+Accept: application/json
+
+### 17 · Turno desconocido (400)
+# El enum Turno solo admite DIA y TARDE.
+GET http://127.0.0.1:8088/api/medicos/9/horarios/total-reservados?fecha=2026-12-22&turno=NOCHE
+Accept: application/json
+
+### 18 · Formato de fecha incorrecto (400)
+# Una fecha en formato ISO usa guiones como 2026-12-22.
+GET http://127.0.0.1:8088/api/medicos/9/horarios/total-reservados?fecha=22-12-2026&turno=DIA
+Accept: application/json
+

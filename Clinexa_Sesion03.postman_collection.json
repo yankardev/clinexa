@@ -1,0 +1,964 @@
+{
+  "info": {
+    "name": "Clinexa | Agenda médica · Sesión 03",
+    "description": "Proyecto resuelto en Java 21. Levanta ClinexaApplication y ejecuta las tres carpetas. El médico 9 corresponde a la Dra. Diana Peña y el día de referencia es 2026-12-22. Los casos 400 y 404 comprueban el manejo de errores. Cambia baseUrl si tu servidor usa otro puerto.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8088",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "01 - Catálogo y horarios",
+      "description": "Consulta la agenda completa. Las ocho horas siguen visibles junto con su estado.",
+      "item": [
+        {
+          "name": "01 · Consultar las especialidades",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/especialidades",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "especialidades"
+              ]
+            },
+            "description": "Busca el ID de Ginecología. Ese número identifica la especialidad a consultar en la siguiente petición."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde HTTP 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Hay seis especialidades\", function () {",
+                  "    pm.expect(pm.response.json()).to.have.lengthOf(6);",
+                  "});",
+                  "pm.test(\"Ginecología tiene el ID 5\", function () {",
+                  "    pm.expect(pm.response.json().find(e => e.id === 5).nombre).to.equal(\"Ginecología\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "02 · Buscar médicos de Ginecología",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/especialidades/5/medicos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "especialidades",
+                "5",
+                "medicos"
+              ]
+            },
+            "description": "El 5 de la ruta es la especialidad. El 9 en la respuesta identifica a la Dra. Diana Peña."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde HTTP 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"La especialidad agrupa a dos médicos\", function () {",
+                  "    pm.expect(pm.response.json().map(m => m.id).sort((a,b) => a-b)).to.eql([9,10]);",
+                  "});",
+                  "pm.test(\"El médico 9 corresponde a Diana Peña\", function () {",
+                  "    pm.expect(pm.response.json().find(m=>m.id===9).nombre).to.equal(\"Diana Peña\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "03 · Ver horarios del día",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/medicos/9/horarios?fecha=2026-12-22&turno=DIA",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "medicos",
+                "9",
+                "horarios"
+              ],
+              "query": [
+                {
+                  "key": "fecha",
+                  "value": "2026-12-22"
+                },
+                {
+                  "key": "turno",
+                  "value": "DIA"
+                }
+              ]
+            },
+            "description": "Ocho bloques. Las citas de las 08:00 y 08:30 están confirmadas. Las 11:00 tienen una retención temporal."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde HTTP 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Se conservan los ocho horarios\", function () {",
+                  "    pm.expect(pm.response.json()).to.have.lengthOf(8);",
+                  "});",
+                  "pm.test(\"Las horas reservadas siguen visibles con su estado\", function () {",
+                  "    pm.expect(pm.response.json()).to.eql([{\"hora\":\"08:00\",\"estado\":\"RESERVADO\"},{\"hora\":\"08:30\",\"estado\":\"RESERVADO\"},{\"hora\":\"09:00\",\"estado\":\"DISPONIBLE\"},{\"hora\":\"09:30\",\"estado\":\"SIN_ATENCION\"},{\"hora\":\"10:00\",\"estado\":\"SIN_ATENCION\"},{\"hora\":\"10:30\",\"estado\":\"DISPONIBLE\"},{\"hora\":\"11:00\",\"estado\":\"EN_RESERVA\"},{\"hora\":\"11:30\",\"estado\":\"DISPONIBLE\"}]);",
+                  "});",
+                  "pm.test(\"Hay tres horas disponibles\", function () {",
+                  "    pm.expect(pm.response.json().filter(h=>h.estado===\"DISPONIBLE\").map(h=>h.hora)).to.eql([\"09:00\",\"10:30\",\"11:30\"]);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "04 · Cambiar el turno a TARDE",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/medicos/9/horarios?fecha=2026-12-22&turno=TARDE",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "medicos",
+                "9",
+                "horarios"
+              ],
+              "query": [
+                {
+                  "key": "fecha",
+                  "value": "2026-12-22"
+                },
+                {
+                  "key": "turno",
+                  "value": "TARDE"
+                }
+              ]
+            },
+            "description": "Observa qué cambia al conservar el médico y la fecha y cambiar únicamente el turno."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde HTTP 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"La tarde contiene ocho bloques de 30 minutos\", function () {",
+                  "    pm.expect(pm.response.json().map(h=>h.hora)).to.eql([\"14:00\",\"14:30\",\"15:00\",\"15:30\",\"16:00\",\"16:30\",\"17:00\",\"17:30\"]);",
+                  "});",
+                  "pm.test(\"Los ocho bloques están disponibles\", function () {",
+                  "    pm.expect(pm.response.json().every(h => h.estado === \"DISPONIBLE\")).to.equal(true);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "05 · Médico inexistente (404)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/medicos/99/horarios?fecha=2026-12-22&turno=DIA",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "medicos",
+                "99",
+                "horarios"
+              ],
+              "query": [
+                {
+                  "key": "fecha",
+                  "value": "2026-12-22"
+                },
+                {
+                  "key": "turno",
+                  "value": "DIA"
+                }
+              ]
+            },
+            "description": "El controlador comprueba si el médico existe. El ID 99 queda fuera del catálogo ficticio."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde HTTP 404\", function () {",
+                  "    pm.response.to.have.status(404);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "06 · Fecha inválida (400)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/medicos/9/horarios?fecha=invalida&turno=DIA",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "medicos",
+                "9",
+                "horarios"
+              ],
+              "query": [
+                {
+                  "key": "fecha",
+                  "value": "invalida"
+                },
+                {
+                  "key": "turno",
+                  "value": "DIA"
+                }
+              ]
+            },
+            "description": "Spring espera una fecha en formato año-mes-día. Prueba la misma URL con una fecha válida para ver la diferencia."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde HTTP 400\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "02 - Cupos disponibles",
+      "description": "El servicio cuenta únicamente los estados DISPONIBLE.",
+      "item": [
+        {
+          "name": "07 · Contar los cupos de día",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/medicos/9/horarios/total-disponibles?fecha=2026-12-22&turno=DIA",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "medicos",
+                "9",
+                "horarios",
+                "total-disponibles"
+              ],
+              "query": [
+                {
+                  "key": "fecha",
+                  "value": "2026-12-22"
+                },
+                {
+                  "key": "turno",
+                  "value": "DIA"
+                }
+              ]
+            },
+            "description": "Debe responder con el número 3 por los cupos de las 09:00, 10:30 y 11:30."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde HTTP 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"El cuerpo de la respuesta es el número 3\", function () {",
+                  "    pm.expect(pm.response.json()).to.equal(3);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "08 · Contar los cupos de tarde",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/medicos/9/horarios/total-disponibles?fecha=2026-12-22&turno=TARDE",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "medicos",
+                "9",
+                "horarios",
+                "total-disponibles"
+              ],
+              "query": [
+                {
+                  "key": "fecha",
+                  "value": "2026-12-22"
+                },
+                {
+                  "key": "turno",
+                  "value": "TARDE"
+                }
+              ]
+            },
+            "description": "La misma lógica debe funcionar con TARDE. Regresa el número de horas disponibles, sin fijar el total en el código."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde HTTP 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"El cuerpo de la respuesta es el número 8\", function () {",
+                  "    pm.expect(pm.response.json()).to.equal(8);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "09 · Mantener la validación del médico",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/medicos/99/horarios/total-disponibles?fecha=2026-12-22&turno=DIA",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "medicos",
+                "99",
+                "horarios",
+                "total-disponibles"
+              ],
+              "query": [
+                {
+                  "key": "fecha",
+                  "value": "2026-12-22"
+                },
+                {
+                  "key": "turno",
+                  "value": "DIA"
+                }
+              ]
+            },
+            "description": "Una ruta de conteo también debe comprobar que el médico exista."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde HTTP 404\", function () {",
+                  "    pm.response.to.have.status(404);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "03 - Citas reservadas · HU-03",
+      "description": "RESERVADO significa que la cita está confirmada. EN_RESERVA indica un cupo retenido temporalmente y no suma en el total.",
+      "item": [
+        {
+          "name": "10 · Reservas de día",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/medicos/9/horarios/total-reservados?fecha=2026-12-22&turno=DIA",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "medicos",
+                "9",
+                "horarios",
+                "total-reservados"
+              ],
+              "query": [
+                {
+                  "key": "fecha",
+                  "value": "2026-12-22"
+                },
+                {
+                  "key": "turno",
+                  "value": "DIA"
+                }
+              ]
+            },
+            "description": "Las 08:00 y 08:30 suman dos. Las 11:00 están en espera."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde HTTP 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"El total de citas confirmadas es 2\", function () {",
+                  "    pm.expect(pm.response.json()).to.equal(2);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "11 · Reservas de tarde",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/medicos/9/horarios/total-reservados?fecha=2026-12-22&turno=TARDE",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "medicos",
+                "9",
+                "horarios",
+                "total-reservados"
+              ],
+              "query": [
+                {
+                  "key": "fecha",
+                  "value": "2026-12-22"
+                },
+                {
+                  "key": "turno",
+                  "value": "TARDE"
+                }
+              ]
+            },
+            "description": "El médico sí existe. El turno tiene cero citas confirmadas."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde HTTP 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"El total de citas confirmadas es 0\", function () {",
+                  "    pm.expect(pm.response.json()).to.equal(0);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "12 · Omitir el turno",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/medicos/9/horarios/total-reservados?fecha=2026-12-22",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "medicos",
+                "9",
+                "horarios",
+                "total-reservados"
+              ],
+              "query": [
+                {
+                  "key": "fecha",
+                  "value": "2026-12-22"
+                }
+              ]
+            },
+            "description": "Al faltar el turno, Spring utiliza DIA por la anotación @RequestParam."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde HTTP 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"El total de citas confirmadas es 2\", function () {",
+                  "    pm.expect(pm.response.json()).to.equal(2);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "13 · Cambiar de médico",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/medicos/10/horarios/total-reservados?fecha=2026-12-22&turno=DIA",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "medicos",
+                "10",
+                "horarios",
+                "total-reservados"
+              ],
+              "query": [
+                {
+                  "key": "fecha",
+                  "value": "2026-12-22"
+                },
+                {
+                  "key": "turno",
+                  "value": "DIA"
+                }
+              ]
+            },
+            "description": "El médico 10 tiene su propia agenda."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde HTTP 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"El total de citas confirmadas es 0\", function () {",
+                  "    pm.expect(pm.response.json()).to.equal(0);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "14 · Cambiar de fecha",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/medicos/9/horarios/total-reservados?fecha=2026-12-23&turno=DIA",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "medicos",
+                "9",
+                "horarios",
+                "total-reservados"
+              ],
+              "query": [
+                {
+                  "key": "fecha",
+                  "value": "2026-12-23"
+                },
+                {
+                  "key": "turno",
+                  "value": "DIA"
+                }
+              ]
+            },
+            "description": "Los datos pertenecen al 22 de diciembre de 2026."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde HTTP 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"El total de citas confirmadas es 0\", function () {",
+                  "    pm.expect(pm.response.json()).to.equal(0);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "15 · Médico inexistente (404)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/medicos/99/horarios/total-reservados?fecha=2026-12-22&turno=DIA",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "medicos",
+                "99",
+                "horarios",
+                "total-reservados"
+              ],
+              "query": [
+                {
+                  "key": "fecha",
+                  "value": "2026-12-22"
+                },
+                {
+                  "key": "turno",
+                  "value": "DIA"
+                }
+              ]
+            },
+            "description": "El ID 99 no forma parte del catálogo."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde HTTP 404\", function () {",
+                  "    pm.response.to.have.status(404);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "16 · Omitir la fecha (400)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/medicos/9/horarios/total-reservados?turno=DIA",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "medicos",
+                "9",
+                "horarios",
+                "total-reservados"
+              ],
+              "query": [
+                {
+                  "key": "turno",
+                  "value": "DIA"
+                }
+              ]
+            },
+            "description": "El parámetro fecha es obligatorio."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde HTTP 400\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "17 · Turno desconocido (400)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/medicos/9/horarios/total-reservados?fecha=2026-12-22&turno=NOCHE",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "medicos",
+                "9",
+                "horarios",
+                "total-reservados"
+              ],
+              "query": [
+                {
+                  "key": "fecha",
+                  "value": "2026-12-22"
+                },
+                {
+                  "key": "turno",
+                  "value": "NOCHE"
+                }
+              ]
+            },
+            "description": "El enum Turno solo admite DIA y TARDE."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde HTTP 400\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "18 · Formato de fecha incorrecto (400)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/medicos/9/horarios/total-reservados?fecha=22-12-2026&turno=DIA",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "medicos",
+                "9",
+                "horarios",
+                "total-reservados"
+              ],
+              "query": [
+                {
+                  "key": "fecha",
+                  "value": "22-12-2026"
+                },
+                {
+                  "key": "turno",
+                  "value": "DIA"
+                }
+              ]
+            },
+            "description": "Una fecha en formato ISO usa guiones como 2026-12-22."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde HTTP 400\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "response": []
+        }
+      ]
+    }
+  ]
+}
