@@ -26,4 +26,12 @@ class AgendaServiceTest {
         assertEquals("14:00", tarde.getFirst().hora());
         assertEquals("17:30", tarde.getLast().hora());
     }
+
+    @Test
+    void unaHoraReservadaSigueVisible() {
+        var horarios = agenda.horarios(9, fecha, DIA);
+        assertEquals(8,horarios.size());
+        assertEquals("08:00", horarios.getFirst().hora());
+        assertEquals(ReglaHorario.Estado.RESERVADO, horarios.getFirst().estado());
+    }
 }
